@@ -100,6 +100,17 @@ describe('Japanese pages (Accept-Language: ja)', () => {
     assert.match(html, /セッションの有効期限が切れました。もう一度サインインしてください。/)
   })
 
+  it('show the buttons that open the create form as 新規作成, apart from the form’s 作成', async () => {
+    const app = createTestApp({ acceptLanguage: 'ja' })
+    const empty = await app.get(routes.home.href())
+    assert.equal(empty.html.match(/新規作成/g)?.length, 2, 'the header and the empty state')
+    assert.doesNotMatch(empty.html, /新規タスク|>作成</)
+
+    const form = await app.get(routes.tasks.new.href())
+    assert.match(form.html, /<title>新規タスク · Task Manager<\/title>/)
+    assert.match(form.html, /<button type="submit"[^>]*>.*作成<\/button>/s)
+  })
+
   it('show the detail page’s edit button as the verb alone, under the full heading elsewhere', async () => {
     const app = createTestApp({ acceptLanguage: 'ja' })
     const task = await (await app.tasks()).create('Report', null)

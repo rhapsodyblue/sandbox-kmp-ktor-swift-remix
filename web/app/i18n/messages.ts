@@ -19,6 +19,10 @@ const ja = {
   Tasks: 'タスク',
   'Create and manage your tasks.': 'タスクを作成・管理できます。',
   'New task': '新規タスク',
+  // The buttons that open the create form (the list's header and its empty state): 新規作成, so they
+  // differ from the form's own 作成.
+  'New task (button)': '新規作成',
+  'Create task (empty state)': '新規作成',
   'No tasks yet': 'タスクはまだありません',
   'Create a task to get started.': 'タスクを作成して始めましょう。',
   Task: 'タスク',
@@ -103,6 +107,8 @@ export type MessageKey = keyof typeof ja
 /** The English text of keys that carry a note (see above). */
 const english: Partial<Record<MessageKey, string>> = {
   'Edit task (button)': 'Edit task',
+  'New task (button)': 'New task',
+  'Create task (empty state)': 'Create task',
 }
 
 const tables: Record<string, Readonly<Record<string, string>>> = { ja }
