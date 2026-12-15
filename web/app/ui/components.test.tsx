@@ -14,9 +14,9 @@ describe('StatusBadge', () => {
         renderToString(<StatusBadge task={{ status: status.value, statusLabel: status.label }} />),
       ),
     )
-    assert.match(html[0], /bg-neutral-bg[^"]*">To do</)
-    assert.match(html[1], /bg-warning-bg[^"]*">In progress</)
-    assert.match(html[2], /bg-success-bg[^"]*">Done</)
+    assert.match(html[0], /bg-neutral-bg[^"]*"><span class="sr-only">Status: <\/span>To do</)
+    assert.match(html[1], /bg-warning-bg[^"]*"><span class="sr-only">Status: <\/span>In progress</)
+    assert.match(html[2], /bg-success-bg[^"]*"><span class="sr-only">Status: <\/span>Done</)
   })
 })
 

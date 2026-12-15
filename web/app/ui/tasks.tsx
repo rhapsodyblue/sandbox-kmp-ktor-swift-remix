@@ -1,6 +1,7 @@
 import type { Handle } from 'remix/component'
 import type { JsTask } from '#shared'
 
+import { t, tParts, translateMessage } from '../i18n/messages.ts'
 import { routes } from '../routes.ts'
 import { type ButtonSize, type ButtonVariant, button } from './classes.ts'
 import { AlertMessage } from './feedback.tsx'
@@ -17,14 +18,18 @@ const STATUS_COLORS: Record<string, string> = {
   DONE: 'bg-success-bg text-success-fg',
 }
 
+/** The status's label (translated), read out as "Status: To do" (Task Manager's design system). */
 export function StatusBadge(handle: Handle<{ task: Pick<JsTask, 'status' | 'statusLabel'> }>) {
   return () => {
     const { status, statusLabel } = handle.props.task
+    const [before, after] = tParts('Status: {status}')
     return (
       <span
         class={`inline-flex h-5 w-fit shrink-0 items-center justify-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${STATUS_COLORS[status] ?? STATUS_COLORS.TODO}`}
       >
-        {statusLabel}
+        {before && <span class="sr-only">{before}</span>}
+        {translateMessage(statusLabel)}
+        {after && <span class="sr-only">{after}</span>}
       </span>
     )
   }
@@ -59,11 +64,11 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
           type="button"
           commandfor={dialogId}
           command="show-modal"
-          aria-label={`Delete ${task.title}`}
+          aria-label={t('Delete {title}', { title: task.title })}
           class={button(buttonVariant, size)}
         >
           <Trash size={16} />
-          {variant === 'button' && 'Delete'}
+          {variant === 'button' && t('Delete')}
         </button>
         <dialog
           id={dialogId}
@@ -77,18 +82,18 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
             <CsrfField token={csrfToken} />
             <div class="grid gap-1.5">
               <h2 id={`${dialogId}-title`} class="text-base font-medium">
-                Delete task?
+                {t('Delete task?')}
               </h2>
               <p id={`${dialogId}-message`} class="text-sm break-words text-muted-foreground">
-                Delete “{task.title}”? This action cannot be undone.
+                {t('Delete “{title}”? This action cannot be undone.', { title: task.title })}
               </p>
             </div>
             <div class="-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end">
               <button type="button" commandfor={dialogId} command="close" autofocus class={button('outline')}>
-                Cancel
+                {t('Cancel')}
               </button>
               <button type="submit" class={button('destructive')}>
-                Delete task
+                {t('Delete task')}
               </button>
             </div>
           </form>
@@ -101,10 +106,10 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
 /** A task id that doesn't exist (HTTP 404), inside the sidebar layout. */
 export function TaskNotFound() {
   return () => (
-    <AppLayout title="Task not found">
+    <AppLayout title={t('Task not found')}>
       <PageContent narrow>
-        <BackLink href={routes.home.href()} label="Back to tasks" />
-        <AlertMessage>Task not found.</AlertMessage>
+        <BackLink href={routes.home.href()} label={t('Back to tasks')} />
+        <AlertMessage>{t('Task not found.')}</AlertMessage>
       </PageContent>
     </AppLayout>
   )

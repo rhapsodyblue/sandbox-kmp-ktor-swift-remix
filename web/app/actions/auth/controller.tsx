@@ -6,6 +6,7 @@ import { Session } from 'remix/session'
 import { errorKind, fieldErrors, isApiError } from '../../data/api-errors.ts'
 import { AUTH_SESSION_KEY, NOTICE_FLASH_KEY } from '../../middleware/auth.ts'
 import { routes } from '../../routes.ts'
+import { UNEXPECTED_ERROR } from '../../ui/feedback.tsx'
 import { LoginPage } from './login-page.tsx'
 
 // Signing in stores the API's tokens in the session cookie (see `authentication()`); a failure shows
@@ -49,9 +50,7 @@ export const loginController = createController(routes.login, {
           })
         }
         console.error(`auth.sign_in_failed error_kind=${errorKind(error)}`)
-        const alert = isApiError(error, 'transport')
-          ? error.userMessage
-          : 'An unexpected error occurred. Please try again.'
+        const alert = isApiError(error, 'transport') ? error.userMessage : UNEXPECTED_ERROR
         return context.render(<LoginPage email={email} alert={alert} csrfToken={csrfToken} />, { status: 500 })
       }
     },

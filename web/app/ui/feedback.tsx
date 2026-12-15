@@ -1,5 +1,6 @@
 import type { Handle, RemixNode } from 'remix/component'
 
+import { t, translateMessage } from '../i18n/messages.ts'
 import { button } from './classes.ts'
 import { CircleAlert } from './icons.tsx'
 
@@ -20,7 +21,7 @@ export function AlertMessage(handle: Handle<{ children?: RemixNode }>) {
 export const UNEXPECTED_ERROR = 'An unexpected error occurred. Please try again.'
 
 export interface ErrorMessageProps {
-  /** Defaults to "An unexpected error occurred. Please try again." */
+  /** English (`userMessage` or `UNEXPECTED_ERROR`), translated here. Defaults to `UNEXPECTED_ERROR`. */
   message?: string
   /** Where "Retry" goes (the page's own URL); no Retry link without it. */
   retryHref?: string
@@ -34,10 +35,10 @@ export function ErrorMessage(handle: Handle<ErrorMessageProps>) {
       <div class={handle.props.class}>
         <AlertMessage>
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <span>{message ?? UNEXPECTED_ERROR}</span>
+            <span>{translateMessage(message ?? UNEXPECTED_ERROR)}</span>
             {retryHref && (
               <a href={retryHref} class={button('outline', 'sm')}>
-                Retry
+                {t('Retry')}
               </a>
             )}
           </div>

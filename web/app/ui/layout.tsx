@@ -1,5 +1,6 @@
 import type { Handle, RemixNode } from 'remix/component'
 
+import { t, tParts } from '../i18n/messages.ts'
 import { currentAccount } from '../middleware/auth.ts'
 import { routes } from '../routes.ts'
 import { AppMark } from './app-mark.tsx'
@@ -21,6 +22,9 @@ export interface AppLayoutProps {
 export function AppLayout(handle: Handle<AppLayoutProps>) {
   return () => {
     const account = currentAccount()
+    const [signedInBefore, signedInAfter] = tParts(
+      account?.isAdmin ? 'Signed in as {email} (admin)' : 'Signed in as {email}',
+    )
     return (
       <Document title={handle.props.title}>
         <div class="min-h-screen">
@@ -39,20 +43,21 @@ export function AppLayout(handle: Handle<AppLayoutProps>) {
                 class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
               >
                 <ListTodo size={16} />
-                Tasks
+                {t('Tasks')}
               </a>
             </nav>
             {account && (
               <div class="mt-8 border-t border-sidebar-border pt-3 md:absolute md:inset-x-3 md:bottom-4">
                 <p class="mx-2 mb-2 truncate text-xs text-muted-foreground">
-                  Signed in as <span class="font-medium">{account.signInName}</span>
-                  {account.isAdmin && ' (admin)'}
+                  {signedInBefore}
+                  <span class="font-medium">{account.signInName}</span>
+                  {signedInAfter}
                 </p>
                 <form method="post" action={routes.logout.href()}>
                   <CsrfField token={account.csrfToken} />
                   <button type="submit" class={button('ghost', 'block')}>
                     <LogOut size={16} />
-                    Sign out
+                    {t('Sign out')}
                   </button>
                 </form>
               </div>

@@ -486,7 +486,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ステータス：%@"
+            "value" : "状態: %@"
           }
         }
       }

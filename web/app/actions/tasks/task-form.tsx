@@ -1,6 +1,7 @@
 import type { Handle } from 'remix/component'
 import { type JsTask, taskStatuses } from '#shared'
 
+import { t, translateMessage } from '../../i18n/messages.ts'
 import { button, field } from '../../ui/classes.ts'
 import { ErrorMessage } from '../../ui/feedback.tsx'
 import { FieldError, invalid } from '../../ui/fields.tsx'
@@ -66,7 +67,7 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
 
         <div class="grid gap-2 text-sm font-medium text-foreground">
           <label for="task_title">
-            Task name <span class="text-required">*</span>
+            {t('Task name')} <span class="text-required">*</span>
           </label>
           <input
             id="task_title"
@@ -74,7 +75,7 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
             name="title"
             required
             value={values.title}
-            placeholder="e.g. Prepare project proposal"
+            placeholder={t('e.g. Prepare project proposal')}
             class={field('h-9 py-1')}
             {...invalid(errors.title, 'task_title_error')}
           />
@@ -83,13 +84,13 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
 
         <div class="grid gap-2 text-sm font-medium text-foreground">
           <label for="task_description">
-            Description <span class="ml-1 text-xs font-normal text-muted-foreground">Optional</span>
+            {t('Description')} <span class="ml-1 text-xs font-normal text-muted-foreground">{t('Optional')}</span>
           </label>
           <textarea
             id="task_description"
             name="description"
             rows={5}
-            placeholder="Add a few details to help you get started..."
+            placeholder={t('Add a few details to help you get started...')}
             class={field('min-h-28 resize-y py-2')}
             value={values.description}
             {...invalid(errors.description, 'task_description_error')}
@@ -99,7 +100,7 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
 
         {values.status !== undefined && (
           <div class="grid gap-2 text-sm font-medium text-foreground">
-            <label for="task_status">Status</label>
+            <label for="task_status">{t('Status')}</label>
             <div class="relative">
               <select
                 id="task_status"
@@ -109,7 +110,7 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
               >
                 {taskStatuses().map((status) => (
                   <option key={status.value} value={status.value} selected={status.value === values.status}>
-                    {status.label}
+                    {translateMessage(status.label)}
                   </option>
                 ))}
               </select>
@@ -124,11 +125,11 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
 
         <div class="flex items-center justify-between gap-4 border-t pt-4 text-xs text-muted-foreground max-sm:flex-col max-sm:items-start">
           <span>
-            <span class="text-required">*</span> Required field
+            <span class="text-required">*</span> {t('Required field')}
           </span>
           <div class="flex items-center gap-2 self-end">
             <a href={cancelHref} class={button('outline', 'lg')}>
-              Cancel
+              {t('Cancel')}
             </a>
             <button type="submit" class={button('default', 'lg')}>
               <Check size={16} />
