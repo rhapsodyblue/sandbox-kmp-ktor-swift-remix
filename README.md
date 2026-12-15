@@ -82,7 +82,7 @@ make shared-js
 ```
 
 The API applies its database migrations (`server/src/main/resources/db/migration`)
-on startup. After changing server code, restart it with `docker compose restart api`.
+on startup. After changing server or `shared` code, restart it with `docker compose restart api` (`make test-api` does this for you).
 
 ## iOS app
 

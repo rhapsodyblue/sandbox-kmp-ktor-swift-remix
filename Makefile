@@ -51,10 +51,13 @@ test-kotlin:
 	$(GRADLE) :shared:allTests :presentation:allTests
 
 # Server tests need PostgreSQL, so they run in the api container (the only Gradle container) against
-# the tmpfs postgres-test service. Needs `make up`.
+# the tmpfs postgres-test service. Needs `make up`. The test build can rewrite `shared-jvm.jar` in place
+# while the running server holds it open, after which the server fails to load classes it hasn't used yet
+# (NoClassDefFoundError, a 500 on create and update). So the api service restarts afterwards, pass or fail.
 test-api:
 	docker compose --profile test up -d --wait postgres-test
-	docker compose exec api ./gradlew --console=plain :server:test
+	docker compose exec api ./gradlew --console=plain :server:test; status=$$?; \
+	docker compose restart api && docker compose up -d --wait api; exit $$status
 
 # The web container's node_modules volume is filled by `npm ci` on first use.
 WEB_RUN := docker compose run --rm --no-deps web sh -c '[ -d node_modules/remix ] || npm ci; exec "$$@"' --
