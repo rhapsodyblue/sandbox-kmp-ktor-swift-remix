@@ -17,9 +17,9 @@ extension XCUIApplication {
                     container.coordinate(withNormalizedOffset: .zero)
                         .withOffset(CGVector(dx: frame.midX, dy: frame.midY))
                         .tap()
-                    // Taps during the sheet's dismissal are lost.
-                    _ = button.waitForNonExistence(timeout: 5)
-                    return
+                    // Taps while the sheet is still animating in are lost: tap
+                    // again until it is gone (or the deadline passes).
+                    if button.waitForNonExistence(timeout: 2) { return }
                 }
             }
             Thread.sleep(forTimeInterval: 0.25)

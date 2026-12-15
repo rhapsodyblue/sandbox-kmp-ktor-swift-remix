@@ -39,6 +39,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.sandboxkmp.TaskManager
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
+        # Brand accent (design system: blue-600, dark blue-500) from Resources/Assets.xcassets.
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # The Gradle build phase writes outside the sandbox (Gradle and Kotlin/Native caches).
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     preBuildScripts:
