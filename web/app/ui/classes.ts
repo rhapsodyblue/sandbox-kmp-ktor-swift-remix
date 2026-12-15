@@ -12,9 +12,12 @@ const FIELD =
 const CARD = 'flex flex-col overflow-hidden rounded-xl bg-card text-sm text-card-foreground shadow-(--ring-card)'
 
 const BUTTON_VARIANTS = {
-  /** The design system's gradient: blue-700 at the top left to blue-500 at 60%, white text in both modes. */
+  /**
+   * The design system's gradient: blue-700 to blue-500 at 60%, white text in both modes. 105deg is close to the iOS
+   * gradient's corner-to-corner axis on a wide button; `to-br` would run nearly top to bottom.
+   */
   default:
-    'bg-linear-to-br/srgb from-primary-gradient-start to-primary-gradient-end to-60% text-primary-gradient-foreground hover:to-primary-gradient-end-hover active:to-primary-gradient-end-hover',
+    'bg-linear-105/srgb from-primary-gradient-start to-primary-gradient-end to-60% text-primary-gradient-foreground hover:to-primary-gradient-end-hover active:to-primary-gradient-end-hover',
   outline: 'border-border bg-background hover:bg-muted hover:text-foreground',
   ghost: 'hover:bg-muted hover:text-foreground',
   destructive:
