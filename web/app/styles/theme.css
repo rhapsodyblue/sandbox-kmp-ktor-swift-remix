@@ -22,7 +22,10 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-hover: var(--primary-hover);
+  --color-primary-gradient-start: var(--primary-gradient-start);
+  --color-primary-gradient-end: var(--primary-gradient-end);
+  --color-primary-gradient-end-hover: var(--primary-gradient-end-hover);
+  --color-primary-gradient-foreground: var(--primary-gradient-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -66,7 +69,11 @@
   --popover-foreground: #0f1d2a;
   --primary: #07659f;
   --primary-foreground: #ffffff;
-  --primary-hover: #045486;
+  /* The primary button's gradient (blue-700 to blue-500, like the iOS app), the same in both modes. */
+  --primary-gradient-start: #045486;
+  --primary-gradient-end: #157eb8;
+  --primary-gradient-end-hover: #07659f;
+  --primary-gradient-foreground: #ffffff;
   --secondary: #e2f3fb;
   --secondary-foreground: #07659f;
   --muted: #f1f4f7;
@@ -109,7 +116,6 @@
     --popover-foreground: #e6e6e6;
     --primary: #26a9ea;
     --primary-foreground: #1f1f1f;
-    --primary-hover: #5bbcef;
     --secondary: #13344c;
     --secondary-foreground: #e2f3fb;
     --muted: #2e2e2e;
