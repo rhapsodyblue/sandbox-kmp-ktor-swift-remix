@@ -18,16 +18,16 @@ struct SignInView: View {
                 header
 
                 if let notice = auth.notice {
-                    message(notice, systemImage: "clock.badge.exclamationmark")
+                    message(Localized.message(notice), systemImage: "clock.badge.exclamationmark")
                         .accessibilityIdentifier("sign_in_notice")
                 }
                 if let error = auth.signIn.errorMessage {
-                    message(error, systemImage: "exclamationmark.circle")
+                    message(Localized.message(error), systemImage: "exclamationmark.circle")
                         .accessibilityIdentifier("sign_in_error")
                 }
 
                 VStack(alignment: .leading, spacing: 16) {
-                    field("Email address", error: auth.signIn.emailError) {
+                    field("Email address", error: Localized.message(auth.signIn.emailError)) {
                         TextField("you@example.com", text: $email)
                             .textContentType(.username)
                             .keyboardType(.emailAddress)
@@ -39,7 +39,7 @@ struct SignInView: View {
                             .accessibilityLabel("Email address")
                             .accessibilityIdentifier("sign_in_email")
                     }
-                    field("Password", error: auth.signIn.passwordError) {
+                    field("Password", error: Localized.message(auth.signIn.passwordError)) {
                         SecureField("Password", text: $password)
                             .textContentType(.password)
                             .focused($focusedField, equals: .password)
@@ -58,7 +58,7 @@ struct SignInView: View {
         // above the keyboard while typing.
         .safeAreaBar(edge: .bottom) {
             Button(action: signIn) {
-                Text(auth.signIn.isSigningIn ? "Logging in…" : "Log in")
+                Text(auth.signIn.isSigningIn ? String(localized: "Logging in…") : String(localized: "Log in"))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -80,10 +80,10 @@ struct SignInView: View {
             } else if state.passwordError != nil || state.errorMessage != nil {
                 focusedField = .password
             }
-            announce(state.errorMessage)
+            announce(Localized.message(state.errorMessage))
         }
         .onChange(of: auth.fieldErrors) { _, errors in
-            announce(errors.isEmpty ? nil : errors.values.sorted().joined(separator: " "))
+            announce(errors.isEmpty ? nil : errors.values.map { Localized.message($0) }.sorted().joined(separator: " "))
         }
     }
 
@@ -109,7 +109,7 @@ struct SignInView: View {
     }
 
     private func field(
-        _ label: String, error: String?, @ViewBuilder content: () -> some View
+        _ label: LocalizedStringKey, error: String?, @ViewBuilder content: () -> some View
     ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             // The field itself carries the label for VoiceOver.

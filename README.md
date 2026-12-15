@@ -14,7 +14,9 @@ app, and a Remix 3 web app.
 | `ios/` | SwiftUI iOS app (XcodeGen), using `presentation` and `shared` through Swift export |
 | `openapi/openapi.yaml` | API contract, served by Swagger UI |
 
-Status: Phase 6 (authentication) done: every user signs in and sees only their own tasks.
+Status: Phase 7 (design system) done: the web app and the iOS app use the shared design
+system's blue colors, the web app follows the system's dark mode, and the iOS app is
+translated into Japanese.
 
 ## Requirements
 
@@ -60,7 +62,8 @@ a change applies without signing in again ("Signed in as … (admin)" updates on
 the next page load or app launch).
 
 The web app renders every page on the server and uses plain HTML forms, so it
-works without JavaScript. Its session cookie (signed, HttpOnly) holds the CSRF
+works without JavaScript. It follows the system's light or dark appearance
+(`prefers-color-scheme`); there is no switch in the app. Its session cookie (signed, HttpOnly) holds the CSRF
 token and the API tokens; outside development (`npm start`), set
 `SESSION_SECRET` to a random string.
 
@@ -98,6 +101,12 @@ make ios-project
 open ios/TaskManager.xcodeproj
 ```
 
+The app is in English and Japanese (`ios/TaskManager/Resources/Localizable.xcstrings`).
+To see it in Japanese, run it with the launch arguments
+`-AppleLanguages (ja) -AppleLocale ja_JP` (Edit Scheme > Run > Arguments), or set
+the simulator's language to Japanese. Messages from the Kotlin code and the API
+are translated in `ios/TaskManager/Localization.swift`.
+
 Kotlin/Native keeps its toolchain in the repo's `.konan/` (gitignored, about
 1.6 GB); Gradle's caches are in `~/.gradle` on the host and in Docker volumes for
 the container.
@@ -125,6 +134,9 @@ server needed) are separate because they take a few minutes:
 make ios-test
 ```
 
+They run on the iPhone 18 Pro simulator; pick another with
+`make ios-test IOS_DESTINATION='platform=iOS Simulator,name=iPhone 17'`.
+
 ## Quality checks
 
 Everything except iOS (ktlint, the Kotlin tests, the server tests, Biome, the
@@ -143,6 +155,14 @@ make ios-check
 Fix formatting with `make format-kotlin` (ktlint), `make format-web` (Biome),
 and `make format-ios` (swift format). Rules live in `.editorconfig`,
 `web/biome.json`, and `ios/.swift-format`.
+
+A Git pre-commit hook checks the staged files' formatting and lint rules
+(ktlint, Biome in the web container, swift format) without fixing them or
+running tests. Enable it once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
 
 ## Production builds
 

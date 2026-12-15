@@ -31,7 +31,7 @@ struct TaskFormView: View {
             Form {
                 if let formError = model.state.formError {
                     Section {
-                        Label(formError, systemImage: "exclamationmark.circle")
+                        Label(Localized.message(formError), systemImage: "exclamationmark.circle")
                             .foregroundStyle(.red)
                             .accessibilityIdentifier("form_error")
                     }
@@ -48,7 +48,7 @@ struct TaskFormView: View {
                 } header: {
                     VStack(alignment: .leading, spacing: 12) {
                         // Header text is already secondary; another .secondary fails the contrast audit.
-                        Text(model.viewModel.subtitle)
+                        Text(Localized.message(model.viewModel.subtitle))
                             .font(.subheadline)
                         // Plain text: a small red asterisk fails the contrast audit.
                         Text("Task name *")
@@ -80,7 +80,7 @@ struct TaskFormView: View {
                     Section {
                         Picker("Status", selection: $status) {
                             ForEach(TaskStatus.allCases, id: \.self) { status in
-                                Text(status.label).tag(status)
+                                Text(status.localizedLabel).tag(status)
                             }
                         }
                         .accessibilityIdentifier("task_status")
@@ -89,7 +89,7 @@ struct TaskFormView: View {
                     }
                 }
             }
-            .navigationTitle(model.viewModel.navigationTitle)
+            .navigationTitle(Localized.message(model.viewModel.navigationTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -101,8 +101,11 @@ struct TaskFormView: View {
             // thumb; it rides above the keyboard while typing.
             .safeAreaBar(edge: .bottom) {
                 Button(action: submit) {
-                    Text(model.state.isSubmitting ? "Saving…" : model.viewModel.submitLabel)
-                        .frame(maxWidth: .infinity)
+                    Text(
+                        model.state.isSubmitting
+                            ? String(localized: "Saving…") : Localized.message(model.viewModel.submitLabel)
+                    )
+                    .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
@@ -122,9 +125,10 @@ struct TaskFormView: View {
                 dismiss()
                 onSaved(task)
             }
-            .onChange(of: model.state.formError) { _, message in announce(message) }
+            .onChange(of: model.state.formError) { _, message in announce(Localized.message(message)) }
             .onChange(of: model.fieldErrors) { _, errors in
-                announce(errors.isEmpty ? nil : errors.values.sorted().joined(separator: " "))
+                announce(
+                    errors.isEmpty ? nil : errors.values.map { Localized.message($0) }.sorted().joined(separator: " "))
                 if errors["title"] != nil { focusedField = .title }
             }
             .onAppear {
@@ -155,7 +159,7 @@ struct TaskFormView: View {
 
     @ViewBuilder private func fieldError(_ message: String?, id: String) -> some View {
         if let message {
-            Text(message)
+            Text(Localized.message(message))
                 .foregroundStyle(.red)
                 .accessibilityIdentifier("task_\(id)_error")
         }

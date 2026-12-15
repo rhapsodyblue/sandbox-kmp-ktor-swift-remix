@@ -13,11 +13,11 @@ export function NotFoundPage() {
   return () => (
     <Document title="Page not found">
       <section class="flex min-h-[50vh] flex-col items-center justify-center px-6 text-center">
-        <div class="mb-3 grid size-[46px] place-items-center rounded-2xl bg-violet-50 text-violet-600">
+        <div class="mb-3 grid size-11 place-items-center rounded-xl bg-secondary text-secondary-foreground">
           <ListTodo size={22} />
         </div>
-        <h1 class="mb-2 text-2xl font-bold">Page not found</h1>
-        <p class="mb-4 text-xs text-muted-foreground">We couldn’t find the page you were looking for.</p>
+        <h1 class="mb-2 text-2xl font-semibold tracking-tight text-brand">Page not found</h1>
+        <p class="mb-4 text-sm text-muted-foreground">We couldn’t find the page you were looking for.</p>
         <a href={routes.home.href()} class={button('default', 'form')}>
           Return to tasks
         </a>

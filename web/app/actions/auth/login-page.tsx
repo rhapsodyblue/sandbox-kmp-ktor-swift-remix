@@ -1,11 +1,11 @@
 import type { Handle } from 'remix/component'
 
 import { routes } from '../../routes.ts'
+import { AppMark } from '../../ui/app-mark.tsx'
 import { button, field } from '../../ui/classes.ts'
 import { Document } from '../../ui/document.tsx'
 import { AlertMessage } from '../../ui/feedback.tsx'
 import { FieldError, invalid } from '../../ui/fields.tsx'
-import { Check } from '../../ui/icons.tsx'
 import { CsrfField } from '../../ui/tasks.tsx'
 
 export interface LoginPageProps {
@@ -23,11 +23,11 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
     return (
       <Document title="Log in">
         <main class="grid min-h-screen place-items-center px-6 py-12">
-          <section class="w-full max-w-sm rounded-xl border bg-card p-8 text-card-foreground shadow-sm">
-            <div class="mb-6 grid size-11 place-items-center rounded-xl bg-brand text-brand-foreground">
-              <Check size={22} strokeWidth={3} />
+          <section class="w-full max-w-sm rounded-xl bg-card p-8 text-card-foreground shadow-sm ring-1 ring-foreground/10">
+            <div class="mb-6">
+              <AppMark large />
             </div>
-            <h1 class="text-2xl font-bold">Welcome to Task Manager</h1>
+            <h1 class="text-2xl font-semibold tracking-tight text-brand">Welcome to Task Manager</h1>
             <p class="mt-2 text-sm leading-6 text-muted-foreground">Sign in to create and manage your tasks.</p>
 
             {alert && (
@@ -38,7 +38,7 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
 
             <form method="post" action={routes.login.action.href()} novalidate class="mt-6 grid gap-4">
               <CsrfField token={csrfToken} />
-              <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+              <div class="grid gap-2 text-sm font-medium text-foreground">
                 <label for="email">Email address</label>
                 <input
                   id="email"
@@ -54,7 +54,7 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
                 <FieldError id="email_error" message={errors.email} />
               </div>
 
-              <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+              <div class="grid gap-2 text-sm font-medium text-foreground">
                 <label for="password">Password</label>
                 <input
                   id="password"

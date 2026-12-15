@@ -12,9 +12,9 @@ import { BackLink, PageContent } from './page.tsx'
 // (`components/tasks.rs`).
 
 const STATUS_COLORS: Record<string, string> = {
-  TODO: 'bg-secondary text-secondary-foreground',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700',
-  DONE: 'bg-emerald-50 text-emerald-700',
+  TODO: 'bg-neutral-bg text-neutral-fg',
+  IN_PROGRESS: 'bg-warning-bg text-warning-fg',
+  DONE: 'bg-success-bg text-success-fg',
 }
 
 export function StatusBadge(handle: Handle<{ task: Pick<JsTask, 'status' | 'statusLabel'> }>) {
@@ -22,7 +22,7 @@ export function StatusBadge(handle: Handle<{ task: Pick<JsTask, 'status' | 'stat
     const { status, statusLabel } = handle.props.task
     return (
       <span
-        class={`inline-flex h-5 w-fit shrink-0 items-center justify-center rounded-4xl px-2 py-1 text-[10px] font-medium whitespace-nowrap ${STATUS_COLORS[status] ?? STATUS_COLORS.TODO}`}
+        class={`inline-flex h-5 w-fit shrink-0 items-center justify-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${STATUS_COLORS[status] ?? STATUS_COLORS.TODO}`}
       >
         {statusLabel}
       </span>
@@ -70,7 +70,7 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
           role="alertdialog"
           aria-labelledby={`${dialogId}-title`}
           aria-describedby={`${dialogId}-message`}
-          class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-popover p-4 text-left whitespace-normal text-popover-foreground shadow-lg ring-1 ring-foreground/10 backdrop:bg-black/10 backdrop:backdrop-blur-xs"
+          class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-popover p-4 text-left whitespace-normal text-popover-foreground ring-1 ring-foreground/10 backdrop:bg-black/10 backdrop:backdrop-blur-xs"
         >
           <form method="post" action={routes.tasks.destroy.href({ id: task.id })} class="grid gap-4">
             <input type="hidden" name="_method" value="DELETE" />

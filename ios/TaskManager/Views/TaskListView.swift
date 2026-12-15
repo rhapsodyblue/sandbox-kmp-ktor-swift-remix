@@ -68,7 +68,11 @@ struct TaskListView: View {
     private var accountMenu: some View {
         Menu {
             if let user = auth.user {
-                Section("Signed in as \(user.signInName)\(user.isAdmin ? " (admin)" : "")") {
+                Section(
+                    user.isAdmin
+                        ? String(localized: "Signed in as \(user.signInName) (admin)")
+                        : String(localized: "Signed in as \(user.signInName)")
+                ) {
                     Button("Log out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
                         auth.viewModel.signOut()
                     }
@@ -132,7 +136,7 @@ private struct ErrorRow: View {
 
     var body: some View {
         HStack {
-            Label(message, systemImage: "exclamationmark.circle")
+            Label(Localized.message(message), systemImage: "exclamationmark.circle")
                 .font(.footnote)
                 .foregroundStyle(.red)
             Spacer()

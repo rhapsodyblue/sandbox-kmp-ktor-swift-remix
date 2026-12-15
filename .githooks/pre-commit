@@ -1,0 +1,40 @@
+#!/bin/sh
+# Git pre-commit hook: checks the formatting and lint rules of staged files.
+# Enable it once per clone with `git config core.hooksPath .githooks`.
+#
+# - Kotlin (*.kt, *.kts): `./gradlew ktlintCheck` on the host (all modules).
+# - Web (web/): Biome on the staged files, in the web container (Docker must be running).
+# - Swift (ios/): `swift format lint --strict` with ios/.swift-format (needs Xcode).
+#
+# It checks the working tree copies of the staged files and does not fix them:
+# run `make format-kotlin`, `make format-web`, or `make format-ios`. Tests are
+# left to `make check` / `make ios-check`. Skip once with `git commit --no-verify`.
+set -eu
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+kotlin=$(printf '%s\n' "$staged" | grep -E '\.kts?$' || true)
+web=$(printf '%s\n' "$staged" | grep -E '^web/.*\.(ts|tsx|js|mjs|json|css)$' | sed 's|^web/||' || true)
+swift=$(printf '%s\n' "$staged" | grep -E '^ios/.*\.swift$' || true)
+status=0
+
+if [ -n "$kotlin" ]; then
+  echo "pre-commit: ktlint"
+  KONAN_DATA_DIR="$(pwd)/.konan" ./gradlew --console=plain -q ktlintCheck || status=1
+fi
+
+if [ -n "$web" ]; then
+  echo "pre-commit: biome check"
+  # shellcheck disable=SC2086 # one file per word; paths have no spaces
+  docker compose run --rm --no-deps -T web npx --no-install biome check --no-errors-on-unmatched $web || status=1
+fi
+
+if [ -n "$swift" ]; then
+  echo "pre-commit: swift format lint"
+  # shellcheck disable=SC2086 # one file per word; paths have no spaces
+  xcrun swift format lint --strict --configuration ios/.swift-format $swift || status=1
+fi
+
+if [ "$status" -ne 0 ]; then
+  echo "pre-commit: checks failed (see above)." >&2
+fi
+exit "$status"

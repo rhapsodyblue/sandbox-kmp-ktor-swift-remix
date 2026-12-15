@@ -59,14 +59,14 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
     const { action, method = 'POST', values, errors = {}, failed, submitLabel, cancelHref, csrfToken } = handle.props
 
     return (
-      <form method="post" action={action} novalidate class="grid gap-5">
+      <form method="post" action={action} novalidate class="grid gap-4">
         {method !== 'POST' && <input type="hidden" name="_method" value={method} />}
         <CsrfField token={csrfToken} />
         {failed && <ErrorMessage />}
 
-        <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+        <div class="grid gap-2 text-sm font-medium text-foreground">
           <label for="task_title">
-            Task name <span class="text-rose-600">*</span>
+            Task name <span class="text-required">*</span>
           </label>
           <input
             id="task_title"
@@ -81,9 +81,9 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
           <FieldError id="task_title_error" message={errors.title} />
         </div>
 
-        <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+        <div class="grid gap-2 text-sm font-medium text-foreground">
           <label for="task_description">
-            Description <span class="ml-1 text-[11px] font-normal text-muted-foreground">Optional</span>
+            Description <span class="ml-1 text-xs font-normal text-muted-foreground">Optional</span>
           </label>
           <textarea
             id="task_description"
@@ -98,7 +98,7 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
         </div>
 
         {values.status !== undefined && (
-          <div class="grid gap-2 text-xs font-semibold text-foreground/80">
+          <div class="grid gap-2 text-sm font-medium text-foreground">
             <label for="task_status">Status</label>
             <div class="relative">
               <select
@@ -122,9 +122,9 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
           </div>
         )}
 
-        <div class="flex items-center justify-between gap-4 border-t pt-4 text-[10px] text-muted-foreground max-sm:flex-col max-sm:items-start">
+        <div class="flex items-center justify-between gap-4 border-t pt-4 text-xs text-muted-foreground max-sm:flex-col max-sm:items-start">
           <span>
-            <span class="text-rose-600">*</span> Required field
+            <span class="text-required">*</span> Required field
           </span>
           <div class="flex items-center gap-2 self-end">
             <a href={cancelHref} class={button('outline', 'form')}>

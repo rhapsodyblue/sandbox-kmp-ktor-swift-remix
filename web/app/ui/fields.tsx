@@ -9,7 +9,7 @@ export function invalid(message: string | undefined, errorId: string) {
 export function FieldError(handle: Handle<{ id: string; message?: string }>) {
   return () =>
     handle.props.message ? (
-      <p id={handle.props.id} class="text-xs font-normal text-destructive">
+      <p id={handle.props.id} class="text-sm font-normal text-destructive">
         {handle.props.message}
       </p>
     ) : null

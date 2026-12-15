@@ -86,6 +86,10 @@ export function LogOut(handle: Handle<IconProps>) {
     )
 }
 
+export function Mountain(handle: Handle<IconProps>) {
+  return () => svg(handle.props, <path d="m8 3 4 8 5-5 5 15H2L8 3z" />)
+}
+
 export function Plus(handle: Handle<IconProps>) {
   return () =>
     svg(

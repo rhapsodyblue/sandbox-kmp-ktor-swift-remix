@@ -1,5 +1,7 @@
-/* Theme tokens shared with the other sandboxes. Copied from sandbox-dioxus
-   (packages/ui/assets/theme.css), which took them from sandbox-go-nuxtjs. */
+/* Theme tokens from the personal web app design system ("Webアプリ", shadcn/ui based): its
+   `:root` and `.dark` values, the brand blues, and the status colors. Dark mode follows the
+   system setting (`prefers-color-scheme`), because the pages have no script for a toggle. The
+   token names (and the structure) came from sandbox-dioxus's theme. */
 @theme inline {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -26,6 +28,21 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-prussian-blue: #003153;
+  --color-kitano-blue: #0d5279;
+  --color-blue-700: #045486;
+  --color-blue-600: #07659f;
+  --color-blue-500: #157eb8;
+  --color-sky-blue: #26a9ea;
+  --color-blue-100: #e2f3fb;
+  --color-blue-50: #f0f8fc;
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-fg: var(--neutral-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+  --color-required: var(--required);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -34,31 +51,73 @@
 }
 
 :root {
-  color-scheme: light;
-  --background: #f8f8fc;
-  --foreground: #25243a;
+  color-scheme: light dark;
+  --background: #f7f9fb;
+  --foreground: #0f1d2a;
   --card: #ffffff;
-  --card-foreground: #25243a;
+  --card-foreground: #0f1d2a;
   --popover: #ffffff;
-  --popover-foreground: #25243a;
-  --primary: #7466d9;
+  --popover-foreground: #0f1d2a;
+  --primary: #07659f;
   --primary-foreground: #ffffff;
-  --secondary: #f0effb;
-  --secondary-foreground: #6558c6;
-  --muted: #f5f4f9;
-  --muted-foreground: #686879;
-  --accent: #f0effb;
-  --accent-foreground: #6558c6;
-  --destructive: #bd625e;
-  --border: #eeedf3;
-  --input: #e9e8ef;
-  --ring: #b9b1ff;
-  --brand: #7466d9;
+  --secondary: #e2f3fb;
+  --secondary-foreground: #07659f;
+  --muted: #f1f4f7;
+  --muted-foreground: #5a6876;
+  --accent: #e2f3fb;
+  --accent-foreground: #07659f;
+  --destructive: #b4423e;
+  --border: #e2e8ee;
+  --input: #cbd5df;
+  --ring: #157eb8;
+  --brand: #003153;
   --brand-foreground: #ffffff;
   --sidebar: #ffffff;
-  --sidebar-foreground: #25243a;
-  --sidebar-border: #efeff5;
+  --sidebar-foreground: #0f1d2a;
+  --sidebar-border: #e6ebf0;
+  --neutral-bg: #eef1f4;
+  --neutral-fg: #4d5b69;
+  --warning-bg: oklch(98% 0.016 73.684);
+  --warning-fg: oklch(55.3% 0.195 38.402);
+  --success-bg: oklch(97.9% 0.021 166.113);
+  --success-fg: oklch(50.8% 0.118 165.612);
+  --required: oklch(58.6% 0.253 17.585);
   --radius: 0.625rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1620;
+    --foreground: #e6edf3;
+    --card: #111f2c;
+    --card-foreground: #e6edf3;
+    --popover: #111f2c;
+    --popover-foreground: #e6edf3;
+    --primary: #157eb8;
+    --primary-foreground: #ffffff;
+    --secondary: #13344c;
+    --secondary-foreground: #e2f3fb;
+    --muted: #182634;
+    --muted-foreground: #9aa8b6;
+    --accent: #13344c;
+    --accent-foreground: #e2f3fb;
+    --destructive: #f28b85;
+    --border: #233241;
+    --input: #2e3e4e;
+    --ring: #26a9ea;
+    --brand: #e6edf3;
+    --brand-foreground: #ffffff;
+    --sidebar: #0f1c28;
+    --sidebar-foreground: #e6edf3;
+    --sidebar-border: #1f2d3a;
+    --neutral-bg: #1f2a35;
+    --neutral-fg: #a9b6c3;
+    --warning-bg: oklch(28% 0.06 50);
+    --warning-fg: oklch(82% 0.13 70);
+    --success-bg: oklch(27% 0.05 166);
+    --success-fg: oklch(82% 0.12 166);
+    --required: oklch(72% 0.19 17);
+  }
 }
 
 @layer base {

@@ -9,10 +9,10 @@ const BUTTON_BASE =
 const FIELD =
   'w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-sm font-normal text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20'
 
-const CARD = 'flex flex-col overflow-hidden bg-card text-sm text-card-foreground shadow-sm ring-1 ring-foreground/5'
+const CARD = 'flex flex-col overflow-hidden rounded-xl bg-card text-sm text-card-foreground ring-1 ring-foreground/10'
 
 const BUTTON_VARIANTS = {
-  default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+  default: 'bg-primary text-primary-foreground hover:bg-kitano-blue active:bg-kitano-blue',
   outline: 'border-border bg-background hover:bg-muted hover:text-foreground',
   ghost: 'hover:bg-muted hover:text-foreground',
   destructive:
@@ -22,7 +22,7 @@ const BUTTON_VARIANTS = {
 
 const BUTTON_SIZES = {
   default: 'h-8 justify-center gap-2 px-2.5 text-sm',
-  form: 'h-9 justify-center gap-2 px-3 text-xs',
+  form: 'h-9 justify-center gap-2 px-3 text-sm',
   icon: 'size-8 justify-center',
   /** Full width, left aligned (the sidebar's Log out). */
   block: 'h-8 w-full justify-start gap-2 px-2.5 text-sm',

@@ -78,7 +78,7 @@ struct TaskDetailView: View {
                 Text(task.title)
                     .font(.title.bold())
                     .accessibilityIdentifier("task_detail_title")
-                Text(task.descriptionText ?? "No description has been added.")
+                Text(task.descriptionText ?? String(localized: "No description has been added."))
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("task_detail_description")

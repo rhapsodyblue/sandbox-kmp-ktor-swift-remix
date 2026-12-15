@@ -2,9 +2,10 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { currentAccount } from '../middleware/auth.ts'
 import { routes } from '../routes.ts'
+import { AppMark } from './app-mark.tsx'
 import { button } from './classes.ts'
 import { APP_NAME, Document } from './document.tsx'
-import { Check, ListTodo, LogOut } from './icons.tsx'
+import { ListTodo, LogOut } from './icons.tsx'
 import { CsrfField } from './tasks.tsx'
 
 export interface AppLayoutProps {
@@ -23,28 +24,27 @@ export function AppLayout(handle: Handle<AppLayoutProps>) {
     return (
       <Document title={handle.props.title}>
         <div class="min-h-screen">
-          <aside class="relative border-b bg-sidebar px-4 py-3 md:fixed md:inset-y-0 md:left-0 md:w-56 md:border-r md:border-b-0 md:p-5">
+          <aside class="relative border-b border-sidebar-border bg-sidebar text-sidebar-foreground px-4 py-3 md:fixed md:inset-y-0 md:left-0 md:w-64 md:border-r md:border-b-0 md:px-3 md:py-4">
             <a
               href={routes.home.href()}
-              class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground"
+              class="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-brand md:px-2"
             >
-              <span class="grid size-7 place-items-center rounded-lg bg-brand text-brand-foreground">
-                <Check size={18} strokeWidth={3} />
-              </span>
+              <AppMark />
               <span>{APP_NAME}</span>
             </a>
-            <nav class="mt-8 max-md:absolute max-md:top-2.5 max-md:right-4 max-md:mt-0">
+            <nav class="mt-6 max-md:absolute max-md:top-2.5 max-md:right-4 max-md:mt-0">
               <a
                 href={routes.home.href()}
-                class="inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary"
+                aria-current="page"
+                class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-sidebar-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
               >
-                <ListTodo size={17} />
+                <ListTodo size={16} />
                 Tasks
               </a>
             </nav>
             {account && (
-              <div class="mt-8 border-t pt-4 md:absolute md:inset-x-5 md:bottom-5">
-                <p class="mb-2 truncate text-xs text-muted-foreground">
+              <div class="mt-8 border-t border-sidebar-border pt-3 md:absolute md:inset-x-3 md:bottom-4">
+                <p class="mx-2 mb-2 truncate text-xs text-muted-foreground">
                   Signed in as <span class="font-medium">{account.signInName}</span>
                   {account.isAdmin && ' (admin)'}
                 </p>
@@ -58,7 +58,7 @@ export function AppLayout(handle: Handle<AppLayoutProps>) {
               </div>
             )}
           </aside>
-          <main class="min-h-screen md:ml-56">{handle.props.children}</main>
+          <main class="min-h-screen md:ml-64">{handle.props.children}</main>
         </div>
       </Document>
     )

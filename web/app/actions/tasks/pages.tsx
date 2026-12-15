@@ -20,7 +20,7 @@ export function NewTaskPage(handle: Handle<FormState>) {
       <PageContent narrow>
         <BackLink href={routes.home.href()} label="Back to tasks" />
         <PageHeader title="Create a task" subtitle="Write it down, then make it happen." />
-        <div class={card('rounded-xl p-6 max-md:p-4')}>
+        <div class={card('p-6 max-md:p-4')}>
           <TaskForm
             {...handle.props}
             action={routes.tasks.create.href()}
@@ -42,7 +42,7 @@ export function EditTaskPage(handle: Handle<FormState & { id: string }>) {
         <PageContent narrow>
           <BackLink href={routes.tasks.show.href({ id })} label="Back to task" />
           <PageHeader title="Edit task" subtitle="Make changes to keep things up to date." />
-          <div class={card('rounded-xl p-6 max-md:p-4')}>
+          <div class={card('p-6 max-md:p-4')}>
             <TaskForm
               {...form}
               action={routes.tasks.update.href({ id })}
@@ -65,13 +65,11 @@ export function TaskDetailPage(handle: Handle<{ task: JsTask; csrfToken: string 
       <AppLayout title={task.title}>
         <PageContent narrow>
           <BackLink href={routes.home.href()} label="Back to tasks" />
-          <div class={card('rounded-xl p-7 max-md:p-5')}>
+          <div class={card('p-7 max-md:p-5')}>
             <div class="mb-5 flex items-center gap-3">
               <StatusBadge task={task} />
             </div>
-            <h1 class="mb-3 text-[28px] font-bold tracking-tight break-words text-foreground max-md:text-2xl">
-              {task.title}
-            </h1>
+            <h1 class="mb-3 text-2xl font-semibold tracking-tight break-words text-brand">{task.title}</h1>
             <p class="mb-6 min-h-10 text-sm leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
               {task.description ?? 'No description has been added.'}
             </p>
