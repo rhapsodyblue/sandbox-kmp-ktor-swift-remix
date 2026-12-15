@@ -22,6 +22,7 @@ describe('messages outside a request', () => {
   it('are English, with values filled in', () => {
     assert.equal(t('Delete {title}', { title: 'Report' }), 'Delete Report')
     assert.deepEqual(tParts('Signed in as {email}'), ['Signed in as ', ''])
+    assert.equal(t('Edit task (button)'), 'Edit task', 'a note in the key is not shown')
   })
 
   it('leave unknown messages from shared or the API as they are', () => {
@@ -97,6 +98,17 @@ describe('Japanese pages (Accept-Language: ja)', () => {
 
     const { html } = await app.get('/login')
     assert.match(html, /セッションの有効期限が切れました。もう一度サインインしてください。/)
+  })
+
+  it('show the detail page’s edit button as the verb alone, under the full heading elsewhere', async () => {
+    const app = createTestApp({ acceptLanguage: 'ja' })
+    const task = await (await app.tasks()).create('Report', null)
+
+    const detail = await app.get(routes.tasks.show.href({ id: task.id }))
+    assert.match(detail.html, new RegExp(`href="/tasks/${task.id}/edit"[^>]*>編集</a>`))
+    const edit = await app.get(routes.tasks.edit.href({ id: task.id }))
+    assert.match(edit.html, /<title>タスクを編集 · Task Manager<\/title>/)
+    assert.match(edit.html, /<h1[^>]*>タスクを編集<\/h1>/)
   })
 
   it('translate "Page not found", "Task not found", and the unexpected error', async () => {
