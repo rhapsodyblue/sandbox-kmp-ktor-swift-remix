@@ -28,7 +28,7 @@ export function TaskListPage(handle: Handle<TaskListPageProps>) {
             </div>
             <a href={routes.tasks.new.href()} class={button()}>
               <Plus size={16} />
-              {t('New task')}
+              {t('New task (button)')}
             </a>
           </div>
           <div class={card()}>
@@ -47,7 +47,7 @@ export function EmptyState() {
       <h2 class="mb-1 text-base font-medium">{t('No tasks yet')}</h2>
       <p class="mb-4 text-sm text-muted-foreground">{t('Create a task to get started.')}</p>
       <a href={routes.tasks.new.href()} class={button('outline')}>
-        {t('Create task')}
+        {t('Create task (empty state)')}
       </a>
     </div>
   )
