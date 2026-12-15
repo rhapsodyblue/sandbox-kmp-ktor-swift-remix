@@ -27,7 +27,7 @@ struct SignInView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 16) {
-                    field("Email address", error: Localized.message(auth.signIn.emailError)) {
+                    field("Email", error: Localized.message(auth.signIn.emailError)) {
                         TextField("you@example.com", text: $email)
                             .textContentType(.username)
                             .keyboardType(.emailAddress)
@@ -36,7 +36,7 @@ struct SignInView: View {
                             .focused($focusedField, equals: .email)
                             .submitLabel(.next)
                             .onSubmit { focusedField = .password }
-                            .accessibilityLabel("Email address")
+                            .accessibilityLabel("Email")
                             .accessibilityIdentifier("sign_in_email")
                     }
                     field("Password", error: Localized.message(auth.signIn.passwordError)) {
@@ -54,22 +54,21 @@ struct SignInView: View {
             .frame(maxWidth: 420)
             .frame(maxWidth: .infinity)
         }
-        // Log in is pinned to the bottom, within reach of the thumb; it rides
+        // Sign in is pinned to the bottom, within reach of the thumb; it rides
         // above the keyboard while typing.
         .safeAreaBar(edge: .bottom) {
             Button(action: signIn) {
-                Text(auth.signIn.isSigningIn ? String(localized: "Logging in…") : String(localized: "Log in"))
+                Text(auth.signIn.isSigningIn ? String(localized: "Signing in…") : String(localized: "Sign in"))
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
+            .buttonStyle(.gradient)
             .disabled(auth.signIn.isSigningIn)
             .accessibilityIdentifier("sign_in_submit")
             .padding(.horizontal, 24)
             .frame(maxWidth: 420)
             .padding(.bottom, 8)
         }
+        .background(AppColor.ground)
         .scrollDismissesKeyboard(.interactively)
         .onAppear { focusedField = .email }
         .onChange(of: auth.signIn) { _, state in
@@ -99,11 +98,12 @@ struct SignInView: View {
                 .background(Brand.gradient, in: .rect(cornerRadius: 12))
                 .accessibilityHidden(true)
                 .padding(.bottom, 8)
-            Text("Welcome to Task Manager")
+            Text("Sign in to Task Manager")
                 .font(.title.bold())
+                .foregroundStyle(AppColor.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text("Sign in to create and manage your tasks.")
-                .foregroundStyle(.secondary)
+            Text("Enter your email and password to continue.")
+                .foregroundStyle(AppColor.inkSecondary)
         }
         .padding(.top, 40)
     }
@@ -115,14 +115,15 @@ struct SignInView: View {
             // The field itself carries the label for VoiceOver.
             Text(label)
                 .font(.footnote.weight(.semibold))
+                .foregroundStyle(AppColor.ink)
                 .accessibilityHidden(true)
             content()
                 .padding(12)
-                .background(.background.secondary, in: .rect(cornerRadius: 10))
+                .background(AppColor.fill, in: .rect(cornerRadius: 10))
             if let error {
                 Text(error)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(AppColor.danger)
             }
         }
     }
@@ -130,7 +131,7 @@ struct SignInView: View {
     private func message(_ text: String, systemImage: String) -> some View {
         Label(text, systemImage: systemImage)
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(AppColor.danger)
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.red.opacity(0.08), in: .rect(cornerRadius: 10))

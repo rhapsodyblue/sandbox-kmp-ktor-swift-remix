@@ -20,11 +20,13 @@ struct TaskListView: View {
                     if let refreshError = loaded.value.refreshError {
                         // A refresh failed: keep the previous list and offer a retry.
                         ErrorRow(message: refreshError) { model.viewModel.load() }
+                            .appListRow()
                     }
                     ForEach(loaded.value.tasks, id: \.id) { task in
                         NavigationLink(value: task.id) {
                             TaskRow(task: task)
                         }
+                        .appListRow()
                         .swipeActions {
                             Button("Delete", systemImage: "trash", role: .destructive) {
                                 pendingDeletion = task
@@ -35,9 +37,11 @@ struct TaskListView: View {
                 }
             } header: {
                 Text("Create and manage your tasks.")
+                    .foregroundStyle(AppColor.inkSecondary)
                     .textCase(nil)
             }
         }
+        .appListBackground()
         .accessibilityIdentifier("tasks")
         .overlay { overlay }
         .navigationTitle("Tasks")
@@ -46,8 +50,8 @@ struct TaskListView: View {
             ToolbarItem(placement: .bottomBar) { accountMenu }
             ToolbarSpacer(.flexible, placement: .bottomBar)
             ToolbarItem(placement: .bottomBar) {
+                // Toolbar buttons get the OS's glass; the gradient is for in-content actions.
                 Button("New task", systemImage: "plus") { isCreating = true }
-                    .buttonStyle(.borderedProminent)
             }
         }
         .task {
@@ -64,7 +68,8 @@ struct TaskListView: View {
         .deleteErrorAlert(model.deleteError) { model.viewModel.dismissDeleteError() }
     }
 
-    /// "Signed in as EMAIL (admin)" and Log out, like the web app's sidebar.
+    /// "Signed in as EMAIL (admin)" and Sign out, like the web app's sidebar. Signing
+    /// out can be undone, so it is not red (the design system's rule).
     private var accountMenu: some View {
         Menu {
             if let user = auth.user {
@@ -73,7 +78,7 @@ struct TaskListView: View {
                         ? String(localized: "Signed in as \(user.signInName) (admin)")
                         : String(localized: "Signed in as \(user.signInName)")
                 ) {
-                    Button("Log out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
+                    Button("Sign out", systemImage: "rectangle.portrait.and.arrow.right") {
                         auth.viewModel.signOut()
                     }
                 }
@@ -95,7 +100,7 @@ struct TaskListView: View {
                 Text("Create a task to get started.")
             } actions: {
                 Button("Create task") { isCreating = true }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.gradient)
             }
         case .failed(let failed):
             ErrorStateView(message: failed.value.message, canRetry: failed.value.canRetry) {
@@ -115,11 +120,12 @@ private struct TaskRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(task.title)
                     .font(.body.weight(.medium))
+                    .foregroundStyle(AppColor.ink)
                     .lineLimit(2)
                 if let description = task.descriptionText {
                     Text(description)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppColor.inkSecondary)
                         .lineLimit(1)
                 }
             }
@@ -138,7 +144,7 @@ private struct ErrorRow: View {
         HStack {
             Label(Localized.message(message), systemImage: "exclamationmark.circle")
                 .font(.footnote)
-                .foregroundStyle(.red)
+                .foregroundStyle(AppColor.danger)
             Spacer()
             Button("Retry", action: retry)
                 .font(.footnote)

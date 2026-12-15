@@ -32,8 +32,9 @@ struct TaskFormView: View {
                 if let formError = model.state.formError {
                     Section {
                         Label(Localized.message(formError), systemImage: "exclamationmark.circle")
-                            .foregroundStyle(.red)
+                            .foregroundStyle(AppColor.danger)
                             .accessibilityIdentifier("form_error")
+                            .appListRow()
                     }
                 }
 
@@ -45,20 +46,23 @@ struct TaskFormView: View {
                         .accessibilityLabel("Task name")
                         .accessibilityHint("Required")
                         .accessibilityIdentifier("task_title")
+                        .appListRow()
                 } header: {
                     VStack(alignment: .leading, spacing: 12) {
-                        // Header text is already secondary; another .secondary fails the contrast audit.
+                        // The header is InkSecondary (below); a nested .secondary would fade it and fail the contrast audit.
                         Text(Localized.message(model.viewModel.subtitle))
                             .font(.subheadline)
                         // Plain text: a small red asterisk fails the contrast audit.
                         Text("Task name *")
                             .accessibilityLabel("Task name, required")
                     }
+                    .foregroundStyle(AppColor.inkSecondary)
                     .textCase(nil)
                 } footer: {
                     VStack(alignment: .leading, spacing: 4) {
                         fieldError(model.state.titleError, id: "title")
                         Text("* Required field")
+                            .foregroundStyle(AppColor.inkSecondary)
                     }
                 }
 
@@ -69,8 +73,10 @@ struct TaskFormView: View {
                         .accessibilityLabel("Description")
                         .accessibilityHint("Optional")
                         .accessibilityIdentifier("task_description")
+                        .appListRow()
                 } header: {
                     Text("Description (optional)")
+                        .foregroundStyle(AppColor.inkSecondary)
                         .textCase(nil)
                 } footer: {
                     fieldError(model.state.descriptionError, id: "description")
@@ -84,11 +90,13 @@ struct TaskFormView: View {
                             }
                         }
                         .accessibilityIdentifier("task_status")
+                        .appListRow()
                     } footer: {
                         fieldError(model.state.statusError, id: "status")
                     }
                 }
             }
+            .appListBackground()
             .navigationTitle(Localized.message(model.viewModel.navigationTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -107,15 +115,14 @@ struct TaskFormView: View {
                     )
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
+                .buttonStyle(.gradient)
                 .disabled(model.state.isSubmitting)
                 .accessibilityIdentifier("task_submit")
                 .padding(.horizontal)
                 .padding(.bottom, 8)
             }
             .interactiveDismissDisabled(model.state.isSubmitting)
+            .presentationBackground(AppColor.elevated)
             .task { await model.observe() }
             .onChange(of: title) { _, value in model.viewModel.setTitle(value: value) }
             .onChange(of: description) { _, value in model.viewModel.setDescription(value: value) }
@@ -160,7 +167,7 @@ struct TaskFormView: View {
     @ViewBuilder private func fieldError(_ message: String?, id: String) -> some View {
         if let message {
             Text(Localized.message(message))
-                .foregroundStyle(.red)
+                .foregroundStyle(AppColor.danger)
                 .accessibilityIdentifier("task_\(id)_error")
         }
     }

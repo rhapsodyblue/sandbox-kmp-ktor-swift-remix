@@ -77,7 +77,7 @@ class HttpTaskApiTest {
             api { json("""{"error":"Invalid or expired access token"}""", HttpStatusCode.Unauthorized) }.list()
         }
         assertEquals(null, error.apiMessage)
-        assertEquals("Your session has expired. Please log in again.", error.userMessage)
+        assertEquals("Your session has expired. Please sign in again.", error.userMessage)
         assertEquals(listOf("access-2"), tokens.ended)
         assertEquals(2, requests.size)
     }

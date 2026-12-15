@@ -26,7 +26,7 @@ export function TaskListPage(handle: Handle<TaskListPageProps>) {
               <p class="m-0 text-sm text-muted-foreground">Create and manage your tasks.</p>
             </div>
             <a href={routes.tasks.new.href()} class={button()}>
-              <Plus size={17} />
+              <Plus size={16} />
               New task
             </a>
           </div>
@@ -57,7 +57,7 @@ function TaskTable(handle: Handle<TaskListPageProps>) {
     <div class="relative w-full overflow-x-auto">
       <table class="w-full text-sm">
         <thead>
-          <tr class="border-b bg-muted/30">
+          <tr class="border-b">
             <th class="h-10 py-0 pr-2 pl-4 text-left align-middle font-medium whitespace-nowrap text-foreground">
               Task
             </th>

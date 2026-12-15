@@ -18,7 +18,7 @@ export function NotFoundPage() {
         </div>
         <h1 class="mb-2 text-2xl font-semibold tracking-tight text-brand">Page not found</h1>
         <p class="mb-4 text-sm text-muted-foreground">We couldn’t find the page you were looking for.</p>
-        <a href={routes.home.href()} class={button('default', 'form')}>
+        <a href={routes.home.href()} class={button('default', 'lg')}>
           Return to tasks
         </a>
       </section>

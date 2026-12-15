@@ -15,7 +15,8 @@ struct ErrorStateView: View {
         } actions: {
             if canRetry {
                 Button("Retry", action: retry)
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
             }
         }
     }

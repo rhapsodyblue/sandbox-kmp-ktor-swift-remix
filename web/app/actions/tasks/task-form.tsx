@@ -127,11 +127,11 @@ export function TaskForm(handle: Handle<TaskFormProps>) {
             <span class="text-required">*</span> Required field
           </span>
           <div class="flex items-center gap-2 self-end">
-            <a href={cancelHref} class={button('outline', 'form')}>
+            <a href={cancelHref} class={button('outline', 'lg')}>
               Cancel
             </a>
-            <button type="submit" class={button('default', 'form')}>
-              <Check size={17} />
+            <button type="submit" class={button('default', 'lg')}>
+              <Check size={16} />
               {submitLabel}
             </button>
           </div>

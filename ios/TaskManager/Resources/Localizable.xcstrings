@@ -221,7 +221,7 @@
         }
       }
     },
-    "Email address" : {
+    "Email" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -241,42 +241,22 @@
         }
       }
     },
+    "Enter your email and password to continue." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールアドレスとパスワードを入力してください。"
+          }
+        }
+      }
+    },
     "In progress" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "進行中"
-          }
-        }
-      }
-    },
-    "Log in" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログイン"
-          }
-        }
-      }
-    },
-    "Log out" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログアウト"
-          }
-        }
-      }
-    },
-    "Logging in…" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログイン中…"
           }
         }
       }
@@ -411,12 +391,32 @@
         }
       }
     },
-    "Sign in to create and manage your tasks." : {
+    "Sign in" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ログインして、タスクを作成・管理しましょう。"
+            "value" : "サインイン"
+          }
+        }
+      }
+    },
+    "Sign in to Task Manager" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task Manager にサインイン"
+          }
+        }
+      }
+    },
+    "Sign out" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインアウト"
           }
         }
       }
@@ -426,7 +426,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ でログイン中"
+            "value" : "%@ でサインイン中"
           }
         }
       }
@@ -436,7 +436,17 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ でログイン中（管理者）"
+            "value" : "%@ でサインイン中（管理者）"
+          }
+        }
+      }
+    },
+    "Signing in…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サインイン中…"
           }
         }
       }
@@ -601,16 +611,6 @@
         }
       }
     },
-    "Welcome to Task Manager" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Task Manager へようこそ"
-          }
-        }
-      }
-    },
     "Write it down, then make it happen." : {
       "localizations" : {
         "ja" : {
@@ -621,12 +621,12 @@
         }
       }
     },
-    "Your session has expired. Please log in again." : {
+    "Your session has expired. Please sign in again." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "セッションの有効期限が切れました。もう一度ログインしてください。"
+            "value" : "セッションの有効期限が切れました。もう一度サインインしてください。"
           }
         }
       }

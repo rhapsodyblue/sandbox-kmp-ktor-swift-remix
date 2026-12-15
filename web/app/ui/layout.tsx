@@ -36,7 +36,7 @@ export function AppLayout(handle: Handle<AppLayoutProps>) {
               <a
                 href={routes.home.href()}
                 aria-current="page"
-                class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-sidebar-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+                class="flex h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground"
               >
                 <ListTodo size={16} />
                 Tasks
@@ -52,7 +52,7 @@ export function AppLayout(handle: Handle<AppLayoutProps>) {
                   <CsrfField token={account.csrfToken} />
                   <button type="submit" class={button('ghost', 'block')}>
                     <LogOut size={16} />
-                    Log out
+                    Sign out
                   </button>
                 </form>
               </div>

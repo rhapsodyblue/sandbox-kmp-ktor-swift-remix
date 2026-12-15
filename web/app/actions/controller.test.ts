@@ -38,7 +38,7 @@ describe('task list', () => {
     const { status, html } = await app.get('/?page=1')
 
     assert.equal(status, 500)
-    assert.match(html, /<title>Error \| Task Manager<\/title>/)
+    assert.match(html, /<title>Error · Task Manager<\/title>/)
     assert.match(html, /An unexpected error occurred\. Please try again\./)
     assert.match(html, /href="\/\?page=1"[^>]*>Retry</)
     assert.match(html, /<aside/, 'inside the sidebar layout')
@@ -51,7 +51,7 @@ describe('unknown URLs', () => {
     const { status, html } = await app.get('/nope')
 
     assert.equal(status, 404)
-    assert.match(html, /<title>Page not found \| Task Manager<\/title>/)
+    assert.match(html, /<title>Page not found · Task Manager<\/title>/)
     assert.match(html, /We couldn’t find the page you were looking for\./)
     assert.doesNotMatch(html, /<aside/)
   })

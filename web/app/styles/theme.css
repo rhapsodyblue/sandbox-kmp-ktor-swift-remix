@@ -1,13 +1,14 @@
-/* Theme tokens from the personal web app design system ("Webアプリ", shadcn/ui based): its
-   `:root` and `.dark` values, the brand blues, and the status colors. Dark mode follows the
-   system setting (`prefers-color-scheme`), because the pages have no script for a toggle. The
-   token names (and the structure) came from sandbox-dioxus's theme. */
+/* Theme tokens from the personal web app design system ("Webアプリ", framework neutral): its `:root`
+   and `.dark` values, the brand blues, the status colors, and the depth shadows. Dark mode follows
+   the system setting (`prefers-color-scheme`), because the pages have no script for a toggle. */
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-ring: var(--ring);
@@ -21,6 +22,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -28,8 +30,8 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-overlay: var(--overlay);
   --color-prussian-blue: #003153;
-  --color-kitano-blue: #0d5279;
   --color-blue-700: #045486;
   --color-blue-600: #07659f;
   --color-blue-500: #157eb8;
@@ -50,6 +52,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
+/* Depth (the design system's three levels): --ring-card (level 0: cards, alerts, the login card),
+   --shadow-1 (level 1: menus; unused so far), --shadow-2 (level 2: dialogs, over the --overlay
+   backdrop). Use them as `shadow-(--ring-card)`. In dark mode the surfaces get lighter instead of
+   casting shadows. */
 :root {
   color-scheme: light dark;
   --background: #f7f9fb;
@@ -60,6 +66,7 @@
   --popover-foreground: #0f1d2a;
   --primary: #07659f;
   --primary-foreground: #ffffff;
+  --primary-hover: #045486;
   --secondary: #e2f3fb;
   --secondary-foreground: #07659f;
   --muted: #f1f4f7;
@@ -75,6 +82,12 @@
   --sidebar: #ffffff;
   --sidebar-foreground: #0f1d2a;
   --sidebar-border: #e6ebf0;
+  --sidebar-accent: #ebebeb;
+  --sidebar-accent-foreground: #0f1d2a;
+  --overlay: rgba(0, 0, 0, 0.32);
+  --ring-card: 0 0 0 1px rgba(15, 29, 42, 0.1);
+  --shadow-1: 0 0 0 1px rgba(15, 29, 42, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0 0 0 1px rgba(15, 29, 42, 0.1), 0 16px 32px -8px rgba(0, 0, 0, 0.16);
   --neutral-bg: #eef1f4;
   --neutral-fg: #4d5b69;
   --warning-bg: oklch(98% 0.016 73.684);
@@ -85,33 +98,41 @@
   --radius: 0.625rem;
 }
 
+/* The design system's `.dark` theme: neutral grays, lighter the higher a surface sits. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1620;
-    --foreground: #e6edf3;
-    --card: #111f2c;
-    --card-foreground: #e6edf3;
-    --popover: #111f2c;
-    --popover-foreground: #e6edf3;
-    --primary: #157eb8;
-    --primary-foreground: #ffffff;
+    --background: #1f1f1f;
+    --foreground: #e6e6e6;
+    --card: #262626;
+    --card-foreground: #e6e6e6;
+    --popover: #2a2a2a;
+    --popover-foreground: #e6e6e6;
+    --primary: #26a9ea;
+    --primary-foreground: #1f1f1f;
+    --primary-hover: #5bbcef;
     --secondary: #13344c;
     --secondary-foreground: #e2f3fb;
-    --muted: #182634;
-    --muted-foreground: #9aa8b6;
+    --muted: #2e2e2e;
+    --muted-foreground: #a3a3a3;
     --accent: #13344c;
     --accent-foreground: #e2f3fb;
     --destructive: #f28b85;
-    --border: #233241;
-    --input: #2e3e4e;
+    --border: #3b3b3b;
+    --input: #525252;
     --ring: #26a9ea;
-    --brand: #e6edf3;
+    --brand: #e6e6e6;
     --brand-foreground: #ffffff;
-    --sidebar: #0f1c28;
-    --sidebar-foreground: #e6edf3;
-    --sidebar-border: #1f2d3a;
-    --neutral-bg: #1f2a35;
-    --neutral-fg: #a9b6c3;
+    --sidebar: #262626;
+    --sidebar-foreground: #e6e6e6;
+    --sidebar-border: #2e2e2e;
+    --sidebar-accent: #333333;
+    --sidebar-accent-foreground: #e6e6e6;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --ring-card: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --shadow-1: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --shadow-2: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --neutral-bg: #2e2e2e;
+    --neutral-fg: #b0b0b0;
     --warning-bg: oklch(28% 0.06 50);
     --warning-fg: oklch(82% 0.13 70);
     --success-bg: oklch(27% 0.05 166);

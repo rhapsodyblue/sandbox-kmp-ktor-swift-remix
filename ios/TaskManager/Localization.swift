@@ -40,8 +40,8 @@ nonisolated enum Localized {
             localized: "Could not reach the server. Check your connection and try again."),
         "The server sent an unexpected response.": String(localized: "The server sent an unexpected response."),
         "An unexpected error occurred.": String(localized: "An unexpected error occurred."),
-        "Your session has expired. Please log in again.": String(
-            localized: "Your session has expired. Please log in again."),
+        "Your session has expired. Please sign in again.": String(
+            localized: "Your session has expired. Please sign in again."),
         // TaskFormViewModel
         "Create a task": String(localized: "Create a task"),
         "Edit task": String(localized: "Edit task"),

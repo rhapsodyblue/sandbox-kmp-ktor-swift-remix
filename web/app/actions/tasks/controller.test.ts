@@ -12,7 +12,7 @@ describe('creating a task', () => {
     const { status, html } = await app.get(routes.tasks.new.href())
 
     assert.equal(status, 200)
-    assert.match(html, /<title>New task \| Task Manager<\/title>/)
+    assert.match(html, /<title>New task · Task Manager<\/title>/)
     assert.match(html, /<form method="post" action="\/tasks" novalidate/)
     assert.doesNotMatch(html, /name="status"/)
   })
@@ -63,7 +63,7 @@ describe('task details', () => {
     const { status, html } = await app.get(routes.tasks.show.href({ id: task.id }))
 
     assert.equal(status, 200)
-    assert.match(html, /<title>Read &lt;docs&gt; &amp; (&quot;|")notes(&quot;|") \| Task Manager<\/title>/)
+    assert.match(html, /<title>Read &lt;docs&gt; &amp; (&quot;|")notes(&quot;|") · Task Manager<\/title>/)
     assert.match(html, /No description has been added\./)
     assert.match(html, /To do/)
     assert.match(html, new RegExp(`href="/tasks/${task.id}/edit"`))
@@ -88,7 +88,7 @@ describe('editing a task', () => {
     const { status, html } = await app.get(routes.tasks.edit.href({ id: task.id }))
 
     assert.equal(status, 200)
-    assert.match(html, /<title>Edit task \| Task Manager<\/title>/)
+    assert.match(html, /<title>Edit task · Task Manager<\/title>/)
     assert.match(html, /name="_method" value="PUT"/)
     assert.match(html, /value="Edit me"/)
     assert.match(html, />Notes<\/textarea>/)
