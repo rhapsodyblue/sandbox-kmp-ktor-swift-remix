@@ -14,8 +14,9 @@ app, and a Remix 3 web app.
 | `ios/` | SwiftUI iOS app (XcodeGen), using `presentation` and `shared` through Swift export |
 | `openapi/openapi.yaml` | API contract, served by Swagger UI |
 
-Status: Phase 7 (design system) done: the web app and the iOS app use the shared design
-system's blue colors, the web app follows the system's dark mode, and the iOS app is
+Status: Phase 8 (revised design system) done: the web app and the iOS app follow the
+shared design system (blue brand colors, neutral gray dark mode, the iOS app's gradient
+buttons and app icon), both follow the system's dark mode, and the iOS app is
 translated into Japanese.
 
 ## Requirements
@@ -106,6 +107,13 @@ To see it in Japanese, run it with the launch arguments
 `-AppleLanguages (ja) -AppleLocale ja_JP` (Edit Scheme > Run > Arguments), or set
 the simulator's language to Japanese. Messages from the Kotlin code and the API
 are translated in `ios/TaskManager/Localization.swift`.
+
+The iOS app icon and the web app's PNG favicon are rendered from SVG
+(`ios/AppIcon.svg`, `web/public/favicon.svg`) with AppKit; after changing either SVG:
+
+```sh
+make icons
+```
 
 Kotlin/Native keeps its toolchain in the repo's `.konan/` (gitignored, about
 1.6 GB); Gradle's caches are in `~/.gradle` on the host and in Docker volumes for

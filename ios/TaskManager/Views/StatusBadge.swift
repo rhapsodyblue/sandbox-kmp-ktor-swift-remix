@@ -1,7 +1,8 @@
 import Shared
 import SwiftUI
 
-/// The status pill, colored like the web apps (gray / orange / green).
+/// The status pill: a 14% system gray / orange / green fill with the design
+/// system's status text colors (the system colors as text fail 4.5:1).
 struct StatusBadge: View {
     let status: TaskStatus
 
@@ -10,16 +11,16 @@ struct StatusBadge: View {
             .font(.caption2.weight(.medium))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .foregroundStyle(color)
-            .background(color.opacity(0.14), in: Capsule())
+            .foregroundStyle(colors.text)
+            .background(colors.fill.opacity(0.14), in: Capsule())
             .accessibilityLabel("Status: \(status.localizedLabel)")
     }
 
-    private var color: Color {
+    private var colors: (fill: Color, text: Color) {
         switch status {
-        case .TODO: .secondary
-        case .IN_PROGRESS: .orange
-        case .DONE: .green
+        case .TODO: (.gray, AppColor.statusNeutral)
+        case .IN_PROGRESS: (.orange, AppColor.statusWarning)
+        case .DONE: (.green, AppColor.statusSuccess)
         }
     }
 }

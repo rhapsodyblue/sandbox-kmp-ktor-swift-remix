@@ -9,7 +9,7 @@ export function AlertMessage(handle: Handle<{ children?: RemixNode }>) {
   return () => (
     <div
       role="alert"
-      class="grid w-full grid-cols-[auto_1fr] items-start gap-x-2 rounded-lg border bg-card px-2.5 py-2 text-left text-sm text-destructive"
+      class="grid w-full grid-cols-[auto_1fr] items-start gap-x-2 rounded-lg bg-card px-2.5 py-2 shadow-(--ring-card) text-left text-sm text-destructive"
     >
       <CircleAlert size={16} class="translate-y-0.5" />
       <div class="text-destructive/90">{handle.props.children}</div>
@@ -36,7 +36,7 @@ export function ErrorMessage(handle: Handle<ErrorMessageProps>) {
           <div class="flex flex-wrap items-center justify-between gap-3">
             <span>{message ?? UNEXPECTED_ERROR}</span>
             {retryHref && (
-              <a href={retryHref} class={button('outline', 'form')}>
+              <a href={retryHref} class={button('outline', 'sm')}>
                 Retry
               </a>
             )}

@@ -51,7 +51,7 @@ describe('EmptyState and TaskNotFound', () => {
   it('render their messages', async () => {
     assert.match(await renderToString(<EmptyState />), /No tasks yet[\s\S]*Create a task to get started\./)
     const notFound = await renderToString(<TaskNotFound />)
-    assert.match(notFound, /<title>Task not found \| Task Manager<\/title>/)
+    assert.match(notFound, /<title>Task not found · Task Manager<\/title>/)
     assert.match(notFound, /role="alert"[\s\S]*Task not found\./)
   })
 })

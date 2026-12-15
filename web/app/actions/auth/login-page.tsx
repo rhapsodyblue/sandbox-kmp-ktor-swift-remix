@@ -21,14 +21,14 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
   return () => {
     const { email, alert, errors = {}, csrfToken } = handle.props
     return (
-      <Document title="Log in">
+      <Document title="Sign in">
         <main class="grid min-h-screen place-items-center px-6 py-12">
-          <section class="w-full max-w-sm rounded-xl bg-card p-8 text-card-foreground shadow-sm ring-1 ring-foreground/10">
+          <section class="w-full max-w-sm rounded-xl bg-card p-8 text-card-foreground shadow-(--ring-card)">
             <div class="mb-6">
               <AppMark large />
             </div>
-            <h1 class="text-2xl font-semibold tracking-tight text-brand">Welcome to Task Manager</h1>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Sign in to create and manage your tasks.</p>
+            <h1 class="text-2xl font-semibold tracking-tight text-brand">Sign in to Task Manager</h1>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">Enter your email and password to continue.</p>
 
             {alert && (
               <div class="mt-4">
@@ -39,7 +39,7 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
             <form method="post" action={routes.login.action.href()} novalidate class="mt-6 grid gap-4">
               <CsrfField token={csrfToken} />
               <div class="grid gap-2 text-sm font-medium text-foreground">
-                <label for="email">Email address</label>
+                <label for="email">Email</label>
                 <input
                   id="email"
                   type="email"
@@ -68,8 +68,8 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
                 <FieldError id="password_error" message={errors.password} />
               </div>
 
-              <button type="submit" class={`${button('default', 'form')} mt-2 w-full`}>
-                Log in
+              <button type="submit" class={`${button('default', 'lg')} mt-2 w-full`}>
+                Sign in
               </button>
             </form>
           </section>

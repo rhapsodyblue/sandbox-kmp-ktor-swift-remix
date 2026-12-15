@@ -86,7 +86,7 @@ class AuthViewModelTest : ViewModelTest() {
         viewModel.refreshUser()
 
         assertEquals(AuthState.SignedOut, viewModel.state.value)
-        assertEquals("Your session has expired. Please log in again.", viewModel.notice.value)
+        assertEquals("Your session has expired. Please sign in again.", viewModel.notice.value)
 
         viewModel.signIn("alice@example.com", "password")
         assertNull(viewModel.notice.value)

@@ -20,9 +20,9 @@ final class TaskFlowUITests: XCTestCase {
         app.launch()
     }
 
-    func testSignInErrorsAccountMenuAndLogOut() {
-        XCTAssertTrue(app.staticTexts["Welcome to Task Manager"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Sign in to create and manage your tasks."].exists)
+    func testSignInErrorsAccountMenuAndSignOut() {
+        XCTAssertTrue(app.staticTexts["Sign in to Task Manager"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Enter your email and password to continue."].exists)
 
         app.buttons["sign_in_submit"].tap()
         XCTAssertTrue(app.staticTexts["Email address is required"].waitForExistence(timeout: 5))
@@ -42,8 +42,8 @@ final class TaskFlowUITests: XCTestCase {
         // The account menu shows who is signed in and logs out.
         app.buttons["account_menu"].tap()
         XCTAssertTrue(app.staticTexts["Signed in as alice@example.com"].waitForExistence(timeout: 5))
-        app.buttons["Log out"].tap()
-        XCTAssertTrue(app.staticTexts["Welcome to Task Manager"].waitForExistence(timeout: 5))
+        app.buttons["Sign out"].tap()
+        XCTAssertTrue(app.staticTexts["Sign in to Task Manager"].waitForExistence(timeout: 5))
     }
 
     func testCreateEditAndDeleteATask() {

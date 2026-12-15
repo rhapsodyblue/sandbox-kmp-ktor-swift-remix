@@ -9,7 +9,7 @@ IOS_DESTINATION ?= platform=iOS Simulator,name=iPhone 18 Pro
 
 .PHONY: up down logs shared-js seed users check test test-kotlin test-api test-web typecheck-web \
 	lint-kotlin format-kotlin lint-web format-web audit-web \
-	ios-check lint-ios format-ios ios-project ios-build ios-test
+	ios-check lint-ios format-ios ios-project ios-build ios-test icons
 
 up:
 	docker compose up -d
@@ -97,3 +97,9 @@ ios-build: ios-project
 ios-test: ios-project
 	xcodebuild test -project ios/TaskManager.xcodeproj -scheme TaskManager \
 		-destination '$(IOS_DESTINATION)' -derivedDataPath ios/build -quiet
+
+# The iOS app icon (ios/AppIcon.svg) and the web app's PNG favicon (web/public/favicon.svg), rendered
+# with AppKit on the host. Run after changing either SVG; the PNGs are committed.
+icons:
+	xcrun swift scripts/render-icon.swift ios/AppIcon.svg ios/TaskManager/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png 1024 opaque
+	xcrun swift scripts/render-icon.swift web/public/favicon.svg web/public/favicon.png 32

@@ -48,7 +48,7 @@ sealed class ApiError(message: String) : Exception(message) {
         const val UNEXPECTED_MESSAGE: String = "An unexpected error occurred."
 
         /** Shown on the sign-in screen after a session ends on its own (the refresh token was refused). */
-        const val SESSION_EXPIRED_MESSAGE: String = "Your session has expired. Please log in again."
+        const val SESSION_EXPIRED_MESSAGE: String = "Your session has expired. Please sign in again."
     }
 }
 

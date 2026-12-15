@@ -51,7 +51,7 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
     const { task, csrfToken, variant = 'button' } = handle.props
     const dialogId = `delete-task-${task.id}`
     const [buttonVariant, size]: [ButtonVariant, ButtonSize] =
-      variant === 'icon' ? ['ghost', 'icon'] : ['destructiveOutline', 'default']
+      variant === 'icon' ? ['ghost', 'icon'] : ['destructive', 'default']
 
     return (
       <>
@@ -70,7 +70,7 @@ export function DeleteTaskButton(handle: Handle<DeleteTaskButtonProps>) {
           role="alertdialog"
           aria-labelledby={`${dialogId}-title`}
           aria-describedby={`${dialogId}-message`}
-          class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-popover p-4 text-left whitespace-normal text-popover-foreground ring-1 ring-foreground/10 backdrop:bg-black/10 backdrop:backdrop-blur-xs"
+          class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-popover p-4 text-left whitespace-normal text-popover-foreground shadow-(--shadow-2) transition-[opacity,scale,display,overlay] transition-discrete duration-100 not-open:scale-95 not-open:opacity-0 backdrop:bg-overlay backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-100 starting:open:scale-95 starting:open:opacity-0 motion-reduce:transition-none starting:open:backdrop:opacity-0 not-open:backdrop:opacity-0"
         >
           <form method="post" action={routes.tasks.destroy.href({ id: task.id })} class="grid gap-4">
             <input type="hidden" name="_method" value="DELETE" />

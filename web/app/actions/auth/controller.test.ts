@@ -20,9 +20,9 @@ describe('signing in', () => {
     const { status, html } = await app.get(routes.login.index.href())
 
     assert.equal(status, 200)
-    assert.match(html, /<title>Log in \| Task Manager<\/title>/)
-    assert.match(html, /Welcome to Task Manager/)
-    assert.match(html, /Sign in to create and manage your tasks\./)
+    assert.match(html, /<title>Sign in · Task Manager<\/title>/)
+    assert.match(html, /Sign in to Task Manager/)
+    assert.match(html, /Enter your email and password to continue\./)
     assert.match(html, /<form method="post" action="\/login"/)
     assert.match(html, /name="_csrf" value="[^"]+"/)
     assert.match(html, /autocomplete="username"/)
@@ -30,7 +30,7 @@ describe('signing in', () => {
     assert.doesNotMatch(html, /<aside/)
   })
 
-  it('signs in and shows who is signed in, with Log out', async () => {
+  it('signs in and shows who is signed in, with Sign out', async () => {
     const app = createTestApp({ signInAs: null })
     const { status, location } = await app.post(routes.login.action.href(), {
       email: ' Alice@Example.com',
@@ -114,7 +114,7 @@ describe('sessions', () => {
     assert.equal(await app.authSession(), null)
 
     const { html } = await app.get('/login')
-    assert.match(html, /Your session has expired\. Please log in again\./)
+    assert.match(html, /Your session has expired\. Please sign in again\./)
     const again = await app.get('/login')
     assert.doesNotMatch(again.html, /Your session has expired/, 'the notice shows once')
   })

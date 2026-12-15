@@ -20,6 +20,9 @@ struct TaskDetailView: View {
         content
             .navigationTitle(model.task?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(AppColor.ground)
+            .toolbarBackground(AppColor.ground, for: .navigationBar, .bottomBar)
             // Actions sit in the bottom toolbar, within reach of the thumb; the
             // spacer keeps Delete away from Edit task.
             .toolbar {
@@ -34,7 +37,6 @@ struct TaskDetailView: View {
                     ToolbarSpacer(.flexible, placement: .bottomBar)
                     ToolbarItem(placement: .bottomBar) {
                         Button("Edit task", systemImage: "pencil") { isEditing = true }
-                            .buttonStyle(.borderedProminent)
                     }
                 }
             }
@@ -77,10 +79,11 @@ struct TaskDetailView: View {
                 StatusBadge(status: task.status)
                 Text(task.title)
                     .font(.title.bold())
+                    .foregroundStyle(AppColor.ink)
                     .accessibilityIdentifier("task_detail_title")
                 Text(task.descriptionText ?? String(localized: "No description has been added."))
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppColor.inkSecondary)
                     .accessibilityIdentifier("task_detail_description")
             }
             .padding()

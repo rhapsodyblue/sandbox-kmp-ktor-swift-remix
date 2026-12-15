@@ -4,7 +4,7 @@ import { stylesheetHref } from '../assets.ts'
 
 export interface DocumentProps {
   children?: RemixNode
-  /** The page's name; the tab shows "<title> | Task Manager", or "Task Manager" without one. */
+  /** The page's name; the tab shows "<title> · Task Manager", or "Task Manager" without one. */
   title?: string
 }
 
@@ -23,8 +23,9 @@ export function Document(handle: Handle<DocumentProps>) {
         <head>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-          <title>{title ? `${title} | ${APP_NAME}` : APP_NAME}</title>
+          <title>{title ? `${title} · ${APP_NAME}` : APP_NAME}</title>
           <link rel="stylesheet" href={stylesheetHref} />
         </head>
         <body>{children}</body>

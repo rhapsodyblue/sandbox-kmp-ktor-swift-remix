@@ -43,7 +43,7 @@ class JsBackendTest {
         backend.revokeAllSessions()
         val error = assertFailsWith<JsApiError> { connection.tasks.list() }
         assertEquals("unauthorized", error.kind)
-        assertEquals("Your session has expired. Please log in again.", error.userMessage)
+        assertEquals("Your session has expired. Please sign in again.", error.userMessage)
         assertNull(connection.session())
         assertNull(connection.user)
     }
