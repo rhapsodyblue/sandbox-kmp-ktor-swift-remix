@@ -1,13 +1,15 @@
 import type { Handle, RemixNode } from 'remix/component'
 
 import { stylesheetHref } from '../assets.ts'
+import { currentLocale } from '../i18n/locale.ts'
 
 export interface DocumentProps {
   children?: RemixNode
-  /** The page's name; the tab shows "<title> · Task Manager", or "Task Manager" without one. */
+  /** The page's name (translated); the tab shows "<title> · Task Manager", or "Task Manager" without one. */
   title?: string
 }
 
+/** Not translated (Task Manager's design system). */
 export const APP_NAME = 'Task Manager'
 
 // No browser runtime: pages are plain server-rendered HTML and forms do full page loads. With the
@@ -19,7 +21,7 @@ export function Document(handle: Handle<DocumentProps>) {
     const { children, title } = handle.props
 
     return (
-      <html lang="en">
+      <html lang={currentLocale()}>
         <head>
           <meta charSet="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />

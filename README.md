@@ -14,9 +14,9 @@ app, and a Remix 3 web app.
 | `ios/` | SwiftUI iOS app (XcodeGen), using `presentation` and `shared` through Swift export |
 | `openapi/openapi.yaml` | API contract, served by Swagger UI |
 
-Status: Phase 8 (revised design system) done: the web app and the iOS app follow the
+Status: Phase 9 (web app in Japanese) done: the web app and the iOS app follow the
 shared design system (blue brand colors, neutral gray dark mode, the iOS app's gradient
-buttons and app icon), both follow the system's dark mode, and the iOS app is
+buttons and app icon), both follow the system's dark mode, and both are
 translated into Japanese.
 
 ## Requirements
@@ -64,7 +64,10 @@ the next page load or app launch).
 
 The web app renders every page on the server and uses plain HTML forms, so it
 works without JavaScript. It follows the system's light or dark appearance
-(`prefers-color-scheme`); there is no switch in the app. Its session cookie (signed, HttpOnly) holds the CSRF
+(`prefers-color-scheme`); there is no switch in the app. It is in English and
+Japanese, picked from the browser's preferred languages (`Accept-Language`): set
+the browser's language to Japanese to see it in Japanese, or try
+`curl -H 'Accept-Language: ja' http://localhost:3010/login`. Its session cookie (signed, HttpOnly) holds the CSRF
 token and the API tokens; outside development (`npm start`), set
 `SESSION_SECRET` to a random string.
 

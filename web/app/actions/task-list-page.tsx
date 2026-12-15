@@ -1,6 +1,7 @@
 import type { Handle } from 'remix/component'
 import type { JsTask } from '#shared'
 
+import { t } from '../i18n/messages.ts'
 import { routes } from '../routes.ts'
 import { button, card } from '../ui/classes.ts'
 import { ListTodo, Plus } from '../ui/icons.tsx'
@@ -22,12 +23,12 @@ export function TaskListPage(handle: Handle<TaskListPageProps>) {
         <PageContent>
           <div class="mb-6 flex items-center justify-between gap-4">
             <div>
-              <h1 class="mb-1 text-2xl font-semibold tracking-tight text-brand">Tasks</h1>
-              <p class="m-0 text-sm text-muted-foreground">Create and manage your tasks.</p>
+              <h1 class="mb-1 text-2xl font-semibold tracking-tight text-brand">{t('Tasks')}</h1>
+              <p class="m-0 text-sm text-muted-foreground">{t('Create and manage your tasks.')}</p>
             </div>
             <a href={routes.tasks.new.href()} class={button()}>
               <Plus size={16} />
-              New task
+              {t('New task')}
             </a>
           </div>
           <div class={card()}>
@@ -43,10 +44,10 @@ export function EmptyState() {
   return () => (
     <div class="flex min-h-56 flex-col items-center justify-center p-8 text-center">
       <ListTodo size={32} class="mb-3 text-muted-foreground" />
-      <h2 class="mb-1 text-base font-medium">No tasks yet</h2>
-      <p class="mb-4 text-sm text-muted-foreground">Create a task to get started.</p>
+      <h2 class="mb-1 text-base font-medium">{t('No tasks yet')}</h2>
+      <p class="mb-4 text-sm text-muted-foreground">{t('Create a task to get started.')}</p>
       <a href={routes.tasks.new.href()} class={button('outline')}>
-        Create task
+        {t('Create task')}
       </a>
     </div>
   )
@@ -59,11 +60,13 @@ function TaskTable(handle: Handle<TaskListPageProps>) {
         <thead>
           <tr class="border-b">
             <th class="h-10 py-0 pr-2 pl-4 text-left align-middle font-medium whitespace-nowrap text-foreground">
-              Task
+              {t('Task')}
             </th>
-            <th class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground">Status</th>
+            <th class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground">
+              {t('Status')}
+            </th>
             <th class="h-10 py-0 pr-4 pl-2 text-right align-middle">
-              <span class="sr-only">Actions</span>
+              <span class="sr-only">{t('Actions')}</span>
             </th>
           </tr>
         </thead>

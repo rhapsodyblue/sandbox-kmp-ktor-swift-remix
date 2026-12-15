@@ -1,0 +1,130 @@
+import { currentLocale } from './locale.ts'
+
+/**
+ * Japanese for every English text the pages show, keyed by the English text (the development
+ * language), like the iOS app's `Localized`. Words the iOS app also shows use its translations
+ * (`ios/TaskManager/Resources/Localizable.xcstrings`), so both apps say the same thing.
+ *
+ * The keys include the messages `shared` and the API send in English (validation, `userMessage`,
+ * status labels): the Kotlin modules are shared with the iOS app and the server and stay English.
+ * When they add or change a message, add or change it here and in the iOS app's `Localization.swift`;
+ * an unknown message is shown in English.
+ *
+ * `{name}` marks a value filled in by `t(key, { name })`.
+ */
+const ja = {
+  // Layout and list
+  Tasks: 'タスク',
+  'Create and manage your tasks.': 'タスクを作成・管理できます。',
+  'New task': '新規タスク',
+  'No tasks yet': 'タスクはまだありません',
+  'Create a task to get started.': 'タスクを作成して始めましょう。',
+  Task: 'タスク',
+  Status: 'ステータス',
+  Actions: '操作',
+  'Status: {status}': '状態: {status}',
+  'Signed in as {email}': '{email} でサインイン中',
+  'Signed in as {email} (admin)': '{email} でサインイン中（管理者）',
+  'Sign out': 'サインアウト',
+  // Deleting
+  Delete: '削除',
+  'Delete {title}': '{title}を削除',
+  'Delete task?': 'タスクを削除しますか？',
+  'Delete “{title}”? This action cannot be undone.': '「{title}」を削除しますか？この操作は取り消せません。',
+  'Delete task': '削除',
+  Cancel: 'キャンセル',
+  // Task pages and the form
+  'Task details': 'タスクの詳細',
+  'Back to tasks': 'タスク一覧に戻る',
+  'Back to task': 'タスクに戻る',
+  'Create a task': 'タスクを作成',
+  'Write it down, then make it happen.': '書き出して、実行に移しましょう。',
+  'Create task': '作成',
+  'Edit task': 'タスクを編集',
+  'Make changes to keep things up to date.': '内容を更新して、最新の状態に保ちましょう。',
+  'Save changes': '保存',
+  'No description has been added.': '説明はまだありません。',
+  'Task name': 'タスク名',
+  'e.g. Prepare project proposal': '例：企画書を準備する',
+  Description: '説明',
+  Optional: '任意',
+  'Add a few details to help you get started...': '取りかかりやすいように、詳細を書き添えましょう...',
+  'Required field': '必須項目',
+  // Errors
+  'Task not found': 'タスクが見つかりません',
+  Error: 'エラー',
+  Retry: '再試行',
+  'An unexpected error occurred. Please try again.': '予期しないエラーが発生しました。もう一度お試しください。',
+  'Page not found': 'ページが見つかりません',
+  'We couldn’t find the page you were looking for.': 'お探しのページは見つかりませんでした。',
+  'Return to tasks': 'タスク一覧へ',
+  // Sign-in
+  'Sign in': 'サインイン',
+  'Sign in to Task Manager': 'Task Manager にサインイン',
+  'Enter your email and password to continue.': 'メールアドレスとパスワードを入力してください。',
+  Email: 'メールアドレス',
+  Password: 'パスワード',
+
+  // From `shared` and the API (English there; see above)
+  // TaskStatus.label
+  'To do': '未着手',
+  'In progress': '進行中',
+  Done: '完了',
+  // TaskValidator, and the API's validation
+  'Title is required': 'タイトルを入力してください',
+  'Title must be 200 characters or fewer': 'タイトルは200文字以内で入力してください',
+  'Description must be 2000 characters or fewer': '説明は2000文字以内で入力してください',
+  'Title must be a string': 'タイトルは文字列で指定してください',
+  'Description must be a string': '説明は文字列で指定してください',
+  'Status must be one of TODO, IN_PROGRESS, DONE': 'ステータスは TODO、IN_PROGRESS、DONE のいずれかを指定してください',
+  // Sign-in (the API and InMemoryAuthApi)
+  'Email address is required': 'メールアドレスを入力してください',
+  'Password is required': 'パスワードを入力してください',
+  'Try another email address or password.': 'メールアドレスまたはパスワードが正しくありません。',
+  // ApiError.userMessage, userMessageOf
+  'Please fix the errors below.': '以下のエラーを修正してください。',
+  'Task not found.': 'タスクが見つかりません。',
+  'The server ran into a problem. Please try again.': 'サーバーで問題が発生しました。もう一度お試しください。',
+  'Could not reach the server. Check your connection and try again.':
+    'サーバーに接続できませんでした。接続を確認して、もう一度お試しください。',
+  'The server sent an unexpected response.': 'サーバーから予期しない応答がありました。',
+  'An unexpected error occurred.': '予期しないエラーが発生しました。',
+  'Your session has expired. Please sign in again.':
+    'セッションの有効期限が切れました。もう一度サインインしてください。',
+} as const satisfies Record<string, string>
+
+/** An English text the pages show. A text missing from the Japanese table fails the type check. */
+export type MessageKey = keyof typeof ja
+
+const tables: Record<string, Readonly<Record<string, string>>> = { ja }
+
+function lookup(english: string): string {
+  return tables[currentLocale()]?.[english] ?? english
+}
+
+function fill(text: string, values: Readonly<Record<string, string>>): string {
+  return text.replace(/\{(\w+)\}/g, (match, name: string) => values[name] ?? match)
+}
+
+/** `key` in the current request's language, with each `{name}` replaced by `values[name]`. */
+export function t(key: MessageKey, values: Readonly<Record<string, string>> = {}): string {
+  return fill(lookup(key), values)
+}
+
+/**
+ * `key` in the current request's language, split around its one `{name}` placeholder, for markup
+ * around the value: `const [before, after] = tParts('Signed in as {email}')`. The order of the
+ * parts follows the language ("Signed in as X" / "X でサインイン中").
+ */
+export function tParts(key: MessageKey): [before: string, after: string] {
+  const [before = '', after = ''] = lookup(key).split(/\{\w+\}/)
+  return [before, after]
+}
+
+/**
+ * A message from `shared` or the API (validation, `userMessage`, a status label) in the current
+ * request's language; unknown messages stay English.
+ */
+export function translateMessage(english: string): string {
+  return lookup(english)
+}

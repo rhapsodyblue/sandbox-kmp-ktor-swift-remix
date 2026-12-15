@@ -1,5 +1,6 @@
 import type { Handle } from 'remix/component'
 
+import { t, translateMessage } from '../../i18n/messages.ts'
 import { routes } from '../../routes.ts'
 import { AppMark } from '../../ui/app-mark.tsx'
 import { button, field } from '../../ui/classes.ts'
@@ -10,7 +11,7 @@ import { CsrfField } from '../../ui/tasks.tsx'
 
 export interface LoginPageProps {
   email: string
-  /** The "session expired" notice, or why signing in failed ("Try another email address or password."). */
+  /** The "session expired" notice, or why signing in failed (English from `shared`, translated here). */
   alert?: string
   errors?: Record<string, string>
   csrfToken: string
@@ -21,25 +22,27 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
   return () => {
     const { email, alert, errors = {}, csrfToken } = handle.props
     return (
-      <Document title="Sign in">
+      <Document title={t('Sign in')}>
         <main class="grid min-h-screen place-items-center px-6 py-12">
           <section class="w-full max-w-sm rounded-xl bg-card p-8 text-card-foreground shadow-(--ring-card)">
             <div class="mb-6">
               <AppMark large />
             </div>
-            <h1 class="text-2xl font-semibold tracking-tight text-brand">Sign in to Task Manager</h1>
-            <p class="mt-2 text-sm leading-6 text-muted-foreground">Enter your email and password to continue.</p>
+            <h1 class="text-2xl font-semibold tracking-tight text-brand">{t('Sign in to Task Manager')}</h1>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">
+              {t('Enter your email and password to continue.')}
+            </p>
 
             {alert && (
               <div class="mt-4">
-                <AlertMessage>{alert}</AlertMessage>
+                <AlertMessage>{translateMessage(alert)}</AlertMessage>
               </div>
             )}
 
             <form method="post" action={routes.login.action.href()} novalidate class="mt-6 grid gap-4">
               <CsrfField token={csrfToken} />
               <div class="grid gap-2 text-sm font-medium text-foreground">
-                <label for="email">Email</label>
+                <label for="email">{t('Email')}</label>
                 <input
                   id="email"
                   type="email"
@@ -55,7 +58,7 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
               </div>
 
               <div class="grid gap-2 text-sm font-medium text-foreground">
-                <label for="password">Password</label>
+                <label for="password">{t('Password')}</label>
                 <input
                   id="password"
                   type="password"
@@ -69,7 +72,7 @@ export function LoginPage(handle: Handle<LoginPageProps>) {
               </div>
 
               <button type="submit" class={`${button('default', 'lg')} mt-2 w-full`}>
-                Sign in
+                {t('Sign in')}
               </button>
             </form>
           </section>

@@ -1,5 +1,5 @@
 import type { Handle, RemixNode } from 'remix/component'
-
+import { t } from '../i18n/messages.ts'
 import { ArrowLeft } from './icons.tsx'
 
 // Page building blocks, ported from sandbox-dioxus (`components/page.rs`).
@@ -27,7 +27,7 @@ export interface PageHeaderProps {
 export function PageHeader(handle: Handle<PageHeaderProps>) {
   return () => (
     <div class="mb-5">
-      <div class="mb-1 text-xs font-medium tracking-[0.6px] text-muted-foreground uppercase">Task details</div>
+      <div class="mb-1 text-xs font-medium tracking-[0.6px] text-muted-foreground uppercase">{t('Task details')}</div>
       <h1 class="text-2xl font-semibold tracking-tight text-brand">{handle.props.title}</h1>
       <p class="mt-1 text-sm text-muted-foreground">{handle.props.subtitle}</p>
     </div>

@@ -11,6 +11,7 @@ import controller from './actions/controller.tsx'
 import tasksController from './actions/tasks/controller.tsx'
 import { assets } from './assets.ts'
 import { type Backend, defaultBackend } from './data/backend.ts'
+import { locale } from './i18n/locale.ts'
 import { authentication } from './middleware/auth.ts'
 import { createSessionCookie, csrfProtection } from './middleware/csrf.ts'
 import { renderErrors } from './middleware/errors.tsx'
@@ -29,11 +30,13 @@ export function createAppRouter(options: AppRouterOptions) {
     middleware: [
       ...securityHeaders(),
       staticFiles('./public', { index: false }),
+      // The page language, from `Accept-Language` (`currentLocale()`, `t()`).
+      locale(),
       formData(),
       // `_method=PUT` / `_method=DELETE` in a POST form reaches the `update` / `destroy` routes.
       methodOverride(),
       ...csrfProtection(options.sessionCookie),
-      // Lets the sidebar read the signed-in account (`currentAccount()`).
+      // Lets the sidebar read the signed-in account (`currentAccount()`) and components the language.
       asyncContext(),
       render({ assets }),
       renderErrors(),

@@ -23,6 +23,8 @@ export interface TestAppOptions {
   backend?: Backend
   /** Who the cookie jar signs in as before its first request (through `/login`); `null` stays signed out. */
   signInAs?: string | null
+  /** Sent as `Accept-Language` with every request (the page language); none by default (English). */
+  acceptLanguage?: string
 }
 
 /**
@@ -33,6 +35,7 @@ export interface TestAppOptions {
 export function createTestApp({
   backend = createInMemoryBackend(false),
   signInAs = 'alice@example.com',
+  acceptLanguage,
 }: TestAppOptions = {}) {
   const sessionCookie = createCookie('__session', { secrets: ['test-secret'] })
   const router = createAppRouter({ backend, sessionCookie })
@@ -43,6 +46,7 @@ export function createTestApp({
   async function send(path: string, init: RequestInit = {}) {
     const headers = new Headers(init.headers)
     if (cookie) headers.set('Cookie', cookie)
+    if (acceptLanguage && !headers.has('Accept-Language')) headers.set('Accept-Language', acceptLanguage)
     const response = await router.fetch(new Request(new URL(path, ORIGIN), { ...init, headers, redirect: 'manual' }))
     const setCookie = response.headers.getSetCookie().find((value) => value.startsWith('__session='))
     if (setCookie) cookie = setCookie.split(';', 1)[0]
