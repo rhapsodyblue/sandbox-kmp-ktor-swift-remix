@@ -4,7 +4,7 @@ name: TaskManager
 options:
   bundleIdPrefix: com.example.sandboxkmp
   deploymentTarget:
-    iOS: "18.0" # Swift export needs iOS 18 or later
+    iOS: "26.0" # Swift export needs iOS 18 or later; the UI uses iOS 26 toolbars
   createIntermediateGroups: true
   developmentLanguage: en
 settings:

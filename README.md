@@ -83,7 +83,7 @@ on startup. After changing server code, restart it with `docker compose restart 
 ## iOS app
 
 Generate the Xcode project, then build and run the `TaskManager` scheme in
-Xcode (iOS 18 or later). The build runs Gradle to compile the Kotlin code first.
+Xcode (iOS 26 or later). The build runs Gradle to compile the Kotlin code first.
 The app talks to the API at `http://localhost:3011/api` (`ios/Config/*.xcconfig`),
 which the simulator reaches while `docker compose up` runs; a physical device
 can't reach it. Sign in with a development user (see above); the session is

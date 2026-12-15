@@ -96,10 +96,21 @@ struct TaskFormView: View {
                     Button("Cancel") { dismiss() }
                         .disabled(model.state.isSubmitting)
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(model.state.isSubmitting ? "Saving…" : model.viewModel.submitLabel, action: submit)
-                        .disabled(model.state.isSubmitting)
+            }
+            // The submit button is pinned to the bottom, within reach of the
+            // thumb; it rides above the keyboard while typing.
+            .safeAreaBar(edge: .bottom) {
+                Button(action: submit) {
+                    Text(model.state.isSubmitting ? "Saving…" : model.viewModel.submitLabel)
+                        .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .disabled(model.state.isSubmitting)
+                .accessibilityIdentifier("task_submit")
+                .padding(.horizontal)
+                .padding(.bottom, 8)
             }
             .interactiveDismissDisabled(model.state.isSubmitting)
             .task { await model.observe() }
