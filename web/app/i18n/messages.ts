@@ -10,7 +10,9 @@ import { currentLocale } from './locale.ts'
  * When they add or change a message, add or change it here and in the iOS app's `Localization.swift`;
  * an unknown message is shown in English.
  *
- * `{name}` marks a value filled in by `t(key, { name })`.
+ * `{name}` marks a value filled in by `t(key, { name })`. A key with a note in parentheses, such as
+ * "Edit task (button)", is an English text that needs another translation in one place; `english`
+ * gives the text English pages show for it.
  */
 const ja = {
   // Layout and list
@@ -41,6 +43,8 @@ const ja = {
   'Write it down, then make it happen.': '書き出して、実行に移しましょう。',
   'Create task': '作成',
   'Edit task': 'タスクを編集',
+  // The detail page's button: the verb alone, as the page shows the task (the heading stays タスクを編集).
+  'Edit task (button)': '編集',
   'Make changes to keep things up to date.': '内容を更新して、最新の状態に保ちましょう。',
   'Save changes': '保存',
   'No description has been added.': '説明はまだありません。',
@@ -96,10 +100,15 @@ const ja = {
 /** An English text the pages show. A text missing from the Japanese table fails the type check. */
 export type MessageKey = keyof typeof ja
 
+/** The English text of keys that carry a note (see above). */
+const english: Partial<Record<MessageKey, string>> = {
+  'Edit task (button)': 'Edit task',
+}
+
 const tables: Record<string, Readonly<Record<string, string>>> = { ja }
 
-function lookup(english: string): string {
-  return tables[currentLocale()]?.[english] ?? english
+function lookup(key: string): string {
+  return tables[currentLocale()]?.[key] ?? english[key as MessageKey] ?? key
 }
 
 function fill(text: string, values: Readonly<Record<string, string>>): string {

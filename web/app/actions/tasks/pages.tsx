@@ -77,7 +77,7 @@ export function TaskDetailPage(handle: Handle<{ task: JsTask; csrfToken: string 
             <div class="flex justify-end gap-2 border-t pt-5">
               <DeleteTaskButton task={task} csrfToken={csrfToken} />
               <a href={routes.tasks.edit.href({ id: task.id })} class={button()}>
-                {t('Edit task')}
+                {t('Edit task (button)')}
               </a>
             </div>
           </div>
